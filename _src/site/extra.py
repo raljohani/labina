@@ -335,7 +335,7 @@ APPS_EN['mihrab'] = dict(no='5', name='Mihrab', tag='Prayer times and iqama on t
              'Set it up from a phone, with the remote on the TV itself, or from a USB stick for a mosque with no network.'],
    caps=['The adhan approaching', 'The adhan', 'Countdown to the iqama', 'Mosque announcements', 'Ramadan', 'Eid'])
 APPS_EN['hamish'] = dict(no='6', name='Hamish', tag='Read your books and documents; highlight, annotate, listen and search, on your device.',
-   meta='Coming soon to iPhone and Android',
+   meta='For iPhone and iPad; coming soon to Google Play',
    about=['A reader for books and documents, made Arabic-first with English alongside. It opens almost every format, lets you write in the margin as you would on paper, and works entirely on your device: no account, no ads, no tracking.'],
    features=['Reads EPUB, PDF, TXT, Markdown, HTML, Word, FB2, comics and images.',
              'Highlight in six colours, add a note or a tag, write with a pen on PDF pages, and record a voice note that becomes text.',
