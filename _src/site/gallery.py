@@ -56,6 +56,8 @@ def load(k, a, en_caps, fold):
                      for lang in ('ar', 'en')}
         if k in ('mizan', 'sana'): plats[fp]['framed'] = True     # store art, already in a device frame
     plats.update(synced)          # a session's delivery replaces the stand-in for its platform; the rest stay
+    if k == 'safoof':             # its delivery is store art (title + phone frame), so no bezel around it
+        for v in plats.values(): v['framed'] = True
     return plats
 
 def groups_of(plats):
