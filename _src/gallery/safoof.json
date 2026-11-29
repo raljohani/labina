@@ -1,0 +1,454 @@
+{
+ "platforms": {
+  "iphone": {
+   "ar": [
+    [
+     "g/safoof/iphone/ar/01-today.webp",
+     506,
+     1100,
+     "شاشة اليوم: جرعات اليوم بأوقاتها وحالتها"
+    ],
+    [
+     "g/safoof/iphone/ar/02-medicines.webp",
+     506,
+     1100,
+     "قائمة الأدوية لكل فرد في البيت"
+    ],
+    [
+     "g/safoof/iphone/ar/03-medicine-detail.webp",
+     506,
+     1100,
+     "صفحة الدواء: شكله وموعده وفحص السلامة"
+    ],
+    [
+     "g/safoof/iphone/ar/04-add-schedule.webp",
+     506,
+     1100,
+     "إضافة دواء: طرق الموعد كما في الوصفة"
+    ],
+    [
+     "g/safoof/iphone/ar/05-senior-mode.webp",
+     506,
+     1100,
+     "وضع كبار السن: الجرعة القادمة بخط كبير"
+    ],
+    [
+     "g/safoof/iphone/ar/06-family.webp",
+     506,
+     1100,
+     "العائلة: متابعة أدوية من ترعاهم"
+    ],
+    [
+     "g/safoof/iphone/ar/07-family-member.webp",
+     506,
+     1100,
+     "صفحة فرد من العائلة: التزامه وجرعات يومه"
+    ],
+    [
+     "g/safoof/iphone/ar/08-doctor-report.webp",
+     506,
+     1100,
+     "تقرير للطبيب بما سُجّل في المدة"
+    ],
+    [
+     "g/safoof/iphone/ar/09-emergency-card.webp",
+     506,
+     1100,
+     "بطاقة الطوارئ برمز يُمسح"
+    ],
+    [
+     "g/safoof/iphone/ar/10-readiness.webp",
+     506,
+     1100,
+     "جاهزية التذكير: هل سيصلك الصوت؟"
+    ],
+    [
+     "g/safoof/iphone/ar/11-settings.webp",
+     506,
+     1100,
+     "الإعدادات: حجم الكتابة وصوت التذكير"
+    ],
+    [
+     "g/safoof/iphone/ar/12-backup.webp",
+     506,
+     1100,
+     "نسخة احتياطية مشفّرة بكلمة مرور"
+    ]
+   ],
+   "en": [
+    [
+     "g/safoof/iphone/en/01-today.webp",
+     506,
+     1100,
+     "Today: each dose with its time and status"
+    ],
+    [
+     "g/safoof/iphone/en/02-medicines.webp",
+     506,
+     1100,
+     "Medicines list for each person at home"
+    ],
+    [
+     "g/safoof/iphone/en/03-medicine-detail.webp",
+     506,
+     1100,
+     "Medicine page: look, schedule and safety check"
+    ],
+    [
+     "g/safoof/iphone/en/04-add-schedule.webp",
+     506,
+     1100,
+     "Adding a medicine: schedules as written on the prescription"
+    ],
+    [
+     "g/safoof/iphone/en/05-senior-mode.webp",
+     506,
+     1100,
+     "Senior mode: the next dose in large text"
+    ],
+    [
+     "g/safoof/iphone/en/06-family.webp",
+     506,
+     1100,
+     "Family: follow the medicines of those you care for"
+    ],
+    [
+     "g/safoof/iphone/en/07-family-member.webp",
+     506,
+     1100,
+     "A family member's page: adherence and today's doses"
+    ],
+    [
+     "g/safoof/iphone/en/08-doctor-report.webp",
+     506,
+     1100,
+     "A report for the doctor of what was recorded"
+    ],
+    [
+     "g/safoof/iphone/en/09-emergency-card.webp",
+     506,
+     1100,
+     "Emergency card with a scannable code"
+    ],
+    [
+     "g/safoof/iphone/en/10-readiness.webp",
+     506,
+     1100,
+     "Reminder readiness: will the sound reach you?"
+    ],
+    [
+     "g/safoof/iphone/en/11-settings.webp",
+     506,
+     1100,
+     "Settings: text size and reminder sound"
+    ],
+    [
+     "g/safoof/iphone/en/12-backup.webp",
+     506,
+     1100,
+     "Encrypted backup protected by a password"
+    ]
+   ]
+  },
+  "ipad": {
+   "ar": [
+    [
+     "g/safoof/ipad/ar/01-today.webp",
+     750,
+     1000,
+     "شاشة اليوم: جرعات اليوم بأوقاتها وحالتها"
+    ],
+    [
+     "g/safoof/ipad/ar/02-medicines.webp",
+     750,
+     1000,
+     "قائمة الأدوية لكل فرد في البيت"
+    ],
+    [
+     "g/safoof/ipad/ar/03-medicine-detail.webp",
+     750,
+     1000,
+     "صفحة الدواء: شكله وموعده وفحص السلامة"
+    ],
+    [
+     "g/safoof/ipad/ar/04-add-schedule.webp",
+     750,
+     1000,
+     "إضافة دواء: طرق الموعد كما في الوصفة"
+    ],
+    [
+     "g/safoof/ipad/ar/05-senior-mode.webp",
+     750,
+     1000,
+     "وضع كبار السن: الجرعة القادمة بخط كبير"
+    ],
+    [
+     "g/safoof/ipad/ar/06-family.webp",
+     750,
+     1000,
+     "العائلة: متابعة أدوية من ترعاهم"
+    ],
+    [
+     "g/safoof/ipad/ar/07-family-member.webp",
+     750,
+     1000,
+     "صفحة فرد من العائلة: التزامه وجرعات يومه"
+    ],
+    [
+     "g/safoof/ipad/ar/08-doctor-report.webp",
+     750,
+     1000,
+     "تقرير للطبيب بما سُجّل في المدة"
+    ],
+    [
+     "g/safoof/ipad/ar/09-emergency-card.webp",
+     750,
+     1000,
+     "بطاقة الطوارئ برمز يُمسح"
+    ],
+    [
+     "g/safoof/ipad/ar/10-readiness.webp",
+     750,
+     1000,
+     "جاهزية التذكير: هل سيصلك الصوت؟"
+    ],
+    [
+     "g/safoof/ipad/ar/11-settings.webp",
+     750,
+     1000,
+     "الإعدادات: حجم الكتابة وصوت التذكير"
+    ],
+    [
+     "g/safoof/ipad/ar/12-backup.webp",
+     750,
+     1000,
+     "نسخة احتياطية مشفّرة بكلمة مرور"
+    ]
+   ],
+   "en": [
+    [
+     "g/safoof/ipad/en/01-today.webp",
+     750,
+     1000,
+     "Today: each dose with its time and status"
+    ],
+    [
+     "g/safoof/ipad/en/02-medicines.webp",
+     750,
+     1000,
+     "Medicines list for each person at home"
+    ],
+    [
+     "g/safoof/ipad/en/03-medicine-detail.webp",
+     750,
+     1000,
+     "Medicine page: look, schedule and safety check"
+    ],
+    [
+     "g/safoof/ipad/en/04-add-schedule.webp",
+     750,
+     1000,
+     "Adding a medicine: schedules as written on the prescription"
+    ],
+    [
+     "g/safoof/ipad/en/05-senior-mode.webp",
+     750,
+     1000,
+     "Senior mode: the next dose in large text"
+    ],
+    [
+     "g/safoof/ipad/en/06-family.webp",
+     750,
+     1000,
+     "Family: follow the medicines of those you care for"
+    ],
+    [
+     "g/safoof/ipad/en/07-family-member.webp",
+     750,
+     1000,
+     "A family member's page: adherence and today's doses"
+    ],
+    [
+     "g/safoof/ipad/en/08-doctor-report.webp",
+     750,
+     1000,
+     "A report for the doctor of what was recorded"
+    ],
+    [
+     "g/safoof/ipad/en/09-emergency-card.webp",
+     750,
+     1000,
+     "Emergency card with a scannable code"
+    ],
+    [
+     "g/safoof/ipad/en/10-readiness.webp",
+     750,
+     1000,
+     "Reminder readiness: will the sound reach you?"
+    ],
+    [
+     "g/safoof/ipad/en/11-settings.webp",
+     750,
+     1000,
+     "Settings: text size and reminder sound"
+    ],
+    [
+     "g/safoof/ipad/en/12-backup.webp",
+     750,
+     1000,
+     "Encrypted backup protected by a password"
+    ]
+   ]
+  },
+  "android": {
+   "ar": [
+    [
+     "g/safoof/android/ar/01-today.webp",
+     493,
+     1100,
+     "شاشة اليوم: جرعات اليوم بأوقاتها وحالتها"
+    ],
+    [
+     "g/safoof/android/ar/02-medicines.webp",
+     493,
+     1100,
+     "قائمة الأدوية لكل فرد في البيت"
+    ],
+    [
+     "g/safoof/android/ar/03-medicine-detail.webp",
+     493,
+     1100,
+     "صفحة الدواء: شكله وموعده وفحص السلامة"
+    ],
+    [
+     "g/safoof/android/ar/04-add-schedule.webp",
+     493,
+     1100,
+     "إضافة دواء: طرق الموعد كما في الوصفة"
+    ],
+    [
+     "g/safoof/android/ar/05-senior-mode.webp",
+     493,
+     1100,
+     "وضع كبار السن: الجرعة القادمة بخط كبير"
+    ],
+    [
+     "g/safoof/android/ar/06-family.webp",
+     493,
+     1100,
+     "العائلة: متابعة أدوية من ترعاهم"
+    ],
+    [
+     "g/safoof/android/ar/07-family-member.webp",
+     493,
+     1100,
+     "صفحة فرد من العائلة: التزامه وجرعات يومه"
+    ],
+    [
+     "g/safoof/android/ar/08-doctor-report.webp",
+     493,
+     1100,
+     "تقرير للطبيب بما سُجّل في المدة"
+    ],
+    [
+     "g/safoof/android/ar/09-emergency-card.webp",
+     493,
+     1100,
+     "بطاقة الطوارئ برمز يُمسح"
+    ],
+    [
+     "g/safoof/android/ar/10-readiness.webp",
+     493,
+     1100,
+     "جاهزية التذكير: هل سيصلك الصوت؟"
+    ],
+    [
+     "g/safoof/android/ar/11-settings.webp",
+     493,
+     1100,
+     "الإعدادات: حجم الكتابة وصوت التذكير"
+    ],
+    [
+     "g/safoof/android/ar/12-backup.webp",
+     493,
+     1100,
+     "نسخة احتياطية مشفّرة بكلمة مرور"
+    ]
+   ],
+   "en": [
+    [
+     "g/safoof/android/en/01-today.webp",
+     493,
+     1100,
+     "Today: each dose with its time and status"
+    ],
+    [
+     "g/safoof/android/en/02-medicines.webp",
+     493,
+     1100,
+     "Medicines list for each person at home"
+    ],
+    [
+     "g/safoof/android/en/03-medicine-detail.webp",
+     493,
+     1100,
+     "Medicine page: look, schedule and safety check"
+    ],
+    [
+     "g/safoof/android/en/04-add-schedule.webp",
+     493,
+     1100,
+     "Adding a medicine: schedules as written on the prescription"
+    ],
+    [
+     "g/safoof/android/en/05-senior-mode.webp",
+     493,
+     1100,
+     "Senior mode: the next dose in large text"
+    ],
+    [
+     "g/safoof/android/en/06-family.webp",
+     493,
+     1100,
+     "Family: follow the medicines of those you care for"
+    ],
+    [
+     "g/safoof/android/en/07-family-member.webp",
+     493,
+     1100,
+     "A family member's page: adherence and today's doses"
+    ],
+    [
+     "g/safoof/android/en/08-doctor-report.webp",
+     493,
+     1100,
+     "A report for the doctor of what was recorded"
+    ],
+    [
+     "g/safoof/android/en/09-emergency-card.webp",
+     493,
+     1100,
+     "Emergency card with a scannable code"
+    ],
+    [
+     "g/safoof/android/en/10-readiness.webp",
+     493,
+     1100,
+     "Reminder readiness: will the sound reach you?"
+    ],
+    [
+     "g/safoof/android/en/11-settings.webp",
+     493,
+     1100,
+     "Settings: text size and reminder sound"
+    ],
+    [
+     "g/safoof/android/en/12-backup.webp",
+     493,
+     1100,
+     "Encrypted backup protected by a password"
+    ]
+   ]
+  }
+ }
+}

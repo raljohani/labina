@@ -644,7 +644,7 @@ APPS_EN['safoof'] = dict(no='8', name='Safoof', tag='Your medicine, on time, for
              'Set a clock time, or tie a dose to your day: after breakfast, before bed. And a heads-up before the box runs out.',
              'Manage your child\'s or a parent\'s medicines from your own phone, each in a separate profile.',
              'No account, no ads, no tracking, and your data is encrypted on your phone.'],
-   caps=[])
+   caps=['Today', 'Senior mode', 'Medicines', 'Family', 'A report for the doctor'])
 DOCNAMES_EN_SUB['safoof'] = {'terms': 'License and use'}
 SUPPORT_AR['safoof'] = ('التذكير لم يصلك، أو عندك سؤال أو اقتراح؟ راسلنا، واذكر نوع هاتفك وما حدث. ولا ترسل في الرسالة أسماء أدويتك ولا معلوماتك الصحية.', [
    ('التذكير لم يرنّ، أو وصل متأخرًا', 'افتح «المزيد» ثم «جاهزية التذكير». الصفحة تفحص هاتفك وتقول ما وجدته، ومع كل مشكلة زر «أصلحه». أكثر الأسباب: الإشعارات متوقفة للبرنامج، أو الهاتف يوقفه لتوفير البطارية، أو صوت المنبّه منخفض، أو وضع التركيز يخفي الإشعارات، أو مرّت أيام لم يُفتح فيها البرنامج. بعد الإصلاح اضغط «جرّب التذكير الآن» وتأكد أنك تسمعه.'),

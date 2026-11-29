@@ -157,7 +157,9 @@ APPS = {
              'مواعيد بساعة محددة أو مع يومك: بعد الفطور، قبل النوم. وتنبيه قبل أن تنفد العلبة.',
              'تدير من هاتفك أدوية طفلك أو أحد والديك، في ملف مستقل لكل واحد.',
              'بلا حساب ولا إعلانات ولا تتبّع، وبياناتك مشفّرة على هاتفك.'],
-   shots=[], phone=True, docs=['support','terms','delete'], subs=False),
+   shots=[('safoof-01-today','شاشة اليوم'),('safoof-05-senior-mode','وضع كبار السن'),('safoof-02-medicines','قائمة الأدوية'),
+          ('safoof-06-family','العائلة'),('safoof-08-doctor-report','تقرير للطبيب')],
+   phone=True, docs=['support','terms','delete'], subs=False),
 }
 DOCNAMES ={'support': ('الدعم', 'تواصل معنا وأسئلة شائعة'),
             'privacy': ('سياسة الخصوصية', 'ما يجمعه التطبيق، ولا يجمعه'),
