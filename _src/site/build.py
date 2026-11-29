@@ -145,13 +145,28 @@ APPS = {
              'فهرس يبحث فيما كتبت، وتصدير الصفحة أو الدفتر كله PDF، وقفل بالبصمة.'],
    shots=[('satr-01-cover','الغلاف على المكتب'),('satr-02-open','الدفتر مفتوح'),('satr-03-flip','تقليب الصفحة'),('satr-04-contents','الفهرس')],
    tv=True, shape=(1280, 960), phone=False, docs=['support','privacy','terms'], subs=False),
+ 'safoof': dict(
+   no='٨', name='سفوف', latin='Safoof', year='٢٠٢٦',
+   tag='دواؤك في وقته، لك ولمن ترعاه.',
+   meta='قريبًا لآيفون وآيباد وأندرويد', play=False,
+   store=None, soon=('قريبًا', 'Coming soon'),
+   about=['تطبيق لتذكير الدواء وإدارته، بالعربية أولًا. يذكّرك بدوائك في وقته، ويسهل على كبار السن، ويجمع أدويتك وأدوية من ترعاه في مكان واحد. وهو أداة تذكير وتنظيم، وليس جهازًا طبيًّا: لا يشخّص ولا يحدد جرعة، ولا يغني عن الطبيب أو الصيدلي.'],
+   features=['إشعار في الموعد، ثم إنذار يرنّ إن لم تُسجَّل الجرعة. وأنت من يحدد أهمية موعد كل دواء.',
+             '«جاهزية التذكير»: فحص يخبرك إن كان في هاتفك ما قد يوقف التذكير، كتوفير البطارية أو صوت مكتوم، ومع كل مشكلة زر يصلحها.',
+             'واجهة مبسّطة لكبار السن: خط كبير، وشاشة واحدة، وزر واحد: «أخذت الدواء».',
+             'مواعيد بساعة محددة أو مع يومك: بعد الفطور، قبل النوم. وتنبيه قبل أن تنفد العلبة.',
+             'تدير من هاتفك أدوية طفلك أو أحد والديك، في ملف مستقل لكل واحد.',
+             'بلا حساب ولا إعلانات ولا تتبّع، وبياناتك مشفّرة على هاتفك.'],
+   shots=[], phone=True, docs=['support','terms','delete'], subs=False),
 }
 DOCNAMES ={'support': ('الدعم', 'تواصل معنا وأسئلة شائعة'),
             'privacy': ('سياسة الخصوصية', 'ما يجمعه التطبيق، ولا يجمعه'),
             'terms': ('شروط الاستخدام', 'اتفاقية الاستخدام والاشتراكات'),
-            'accessibility': ('إمكانية الوصول', 'ما يدعمه التطبيق اليوم')}
+            'accessibility': ('إمكانية الوصول', 'ما يدعمه التطبيق اليوم'),
+            'delete': ('حذف الحساب', 'حذف بياناتك وحسابك')}
 DOCNAMES_SUB = {'sakan': {'terms': 'الترخيص والتحميل'}, 'hamish': {'terms': 'الترخيص والاستخدام'},
-                'satr': {'terms': 'الترخيص والاستخدام'}, 'mihrab': {'terms': 'الترخيص والتحميل'}}
+                'satr': {'terms': 'الترخيص والاستخدام'}, 'mihrab': {'terms': 'الترخيص والتحميل'},
+                'safoof': {'terms': 'الترخيص والاستخدام'}}
 def docsub(k, d, en=False):
     return (DOCNAMES_EN_SUB if en else DOCNAMES_SUB).get(k, {}).get(d) or (DOCNAMES_EN if en else DOCNAMES)[d][1]
 
@@ -372,7 +387,7 @@ def home():
 <section class="gallery dark" aria-labelledby="hall-h">
   <div class="wrap">
     <h1 id="hall-h">كل تطبيق قطعة، وهذا معرضها.</h1>
-    <p class="lede">لبنة استوديو صغير يصنع تطبيقات عربية لآيفون وأندرويد والتلفاز. سبعة أعمال معروضة اليوم، والجدار يتّسع لما بعدها.</p>
+    <p class="lede">لبنة استوديو صغير يصنع تطبيقات عربية لآيفون وأندرويد والتلفاز. ثمانية أعمال معروضة اليوم، والجدار يتّسع لما بعدها.</p>
     <div class="hall">{works}
     </div>
     <div class="bricks" aria-label="التنقل بين الأعمال">{''.join(f'<button type="button" data-i="{i}" aria-label="العمل {a["no"]}: {a["name"]}"></button>' for i, a in enumerate(APPS.values()))}<span class="ghost-brick" aria-hidden="true"></span></div>
@@ -388,7 +403,7 @@ def home():
 
 <section class="section" aria-labelledby="ways-h"><div class="wrap">
   <h2 id="ways-h">ما يجمع هذه الأعمال</h2>
-  <p class="sub">سبعة تطبيقات مختلفة، وطريقة صنع واحدة.</p>
+  <p class="sub">ثمانية تطبيقات مختلفة، وطريقة صنع واحدة.</p>
   <ul class="principles">
     <li><b>بياناتك على جهازك</b><span>ما تسجّله يُحفظ ويُعالج على جهازك، وما نملك خادمًا يستقبله.</span></li>
     <li><b>بلا حسابات ولا إعلانات</b><span>تفتح التطبيق وتبدأ، ولا نبيع انتباهك لأحد.</span></li>
@@ -423,7 +438,7 @@ works.forEach(function(w){{io.observe(w)}});
 dots.forEach(function(d,i){{d.addEventListener('click',function(){{works[i].scrollIntoView({{behavior:rm?'auto':'smooth',inline:'center',block:'nearest'}})}})}});
 }})();
 </script>'''
-    write('index.html', shell('', 'لبنة | معرض تطبيقات عربية', 'معرض أعمال لبنة: ميزان وسنا ومدماك وسَكَن ومِحراب وهامِش وسطر، تطبيقات عربية لآيفون وأندرويد والتلفاز، مع صفحات الدعم والخصوصية وشروط الاستخدام.', body, here='', dark_top=True))
+    write('index.html', shell('', 'لبنة | معرض تطبيقات عربية', 'معرض أعمال لبنة: ميزان وسنا ومدماك وسَكَن ومِحراب وهامِش وسطر وسفوف، تطبيقات عربية لآيفون وأندرويد والتلفاز، مع صفحات الدعم والخصوصية وشروط الاستخدام.', body, here='', dark_top=True))
 
 def fold_block(k, lang, rel, plats=None):
     """a room's foldables section: what the work does on a folding phone, and its screens there"""
@@ -461,7 +476,7 @@ def exhibit(k):
     if a.get('play'): store += f'<a class="btn line" href="{a["play"]}">احصل عليه من Google Play</a>'
     elif a.get('play') is None: store += '<span class="btn line" aria-disabled="true">قريبًا على Google Play</span>'
     docs = ''.join(f'<a class="doc" href="{d}/"><b>{DOCNAMES[d][0]}</b><span>{docsub(k, d)}</span></a>' for d in a['docs'])
-    papers = (privacy_card('ar', k, 'privacy/') + f'<h2 class="h2" style="margin-top:44px">وثائق {a["name"]}</h2><div class="docs-grid">{docs}</div>'
+    papers = (privacy_card('ar', k, 'privacy/' if 'privacy' in a['docs'] else None) + f'<h2 class="h2" style="margin-top:44px">وثائق {a["name"]}</h2><div class="docs-grid">{docs}</div>'
               if a['docs'] else f'<p class="docs-later">وثائق {a["name"]} (الدعم والخصوصية والشروط) تُنشر يوم إطلاقه.</p>')
     film = film_block(k, 'ar', '') if k in FILMS else ''
     plats = G.load(k, a, APPS_EN[k].get('caps', []), FOLD.get(k))
@@ -626,16 +641,22 @@ def new_terms(k, lang):
     else:
         lic = ('<p>إن نزّلت التطبيق من App Store فاستخدامه يخضع أيضًا لـ<a href="' + EULA + '">اتفاقية ترخيص المستخدم النهائي القياسية من Apple</a>، وإن نزّلته من Google Play فيخضع أيضًا لشروط Google Play. وهذه الصفحة تُكمّلهما، وعند التعارض تُقدَّم اتفاقية المتجر.</p>'
                if ar else '<p>If you downloaded the app from the App Store, its use is also governed by Apple\'s <a href="' + EULA + '">Standard End User License Agreement</a>; if from Google Play, by the Google Play Terms of Service. This page supplements them, and the store\'s agreement prevails if they conflict.</p>')
+    has_pol = 'privacy' in a['docs']
+    date = ('٢٩ نوفمبر ٢٠٢٦', '29 November 2026') if k == 'safoof' else NEW_DOCS_DATE
+    data_ar = ('<p>بياناتك ملكك. التفاصيل في <a href="../privacy/">سياسة الخصوصية</a>.</p>' if has_pol else
+               '<p>بياناتك ملكك، ومحفوظة على هاتفك. وسياسة الخصوصية الكاملة تُنشر قبل الإطلاق، وطريقة حذف بياناتك وحسابك في <a href="../delete/">صفحة الحذف</a>.</p>')
+    data_en = ('<p>Your data is yours. See the <a href="../privacy/">Privacy Policy</a>.</p>' if has_pol else
+               '<p>Your data is yours and stays on your phone. The full privacy policy is published before launch; how to delete your data and account is on the <a href="../delete/">deletion page</a>.</p>')
     if ar:
         return f"""<h1>شروط الاستخدام</h1>
-<p class="date">تاريخ السريان: {NEW_DOCS_DATE[0]}</p>
+<p class="date">تاريخ السريان: {date[0]}</p>
 <p>باستخدامك «{name}» توافق على هذه الشروط.</p>
 <h2>الترخيص</h2>
 {lic}
 <h2>طبيعة التطبيق</h2>
 <p>{NATURE_AR[k]}</p>
 <h2>بياناتك</h2>
-<p>بياناتك ملكك. التفاصيل في <a href="../privacy/">سياسة الخصوصية</a>.</p>
+{data_ar}
 <h2>الاستخدام المقبول</h2>
 <p>لا تستخدم التطبيق في ما يخالف الأنظمة، ولا تحاول تعطيله.</p>
 <h2>التغييرات</h2>
@@ -643,11 +664,11 @@ def new_terms(k, lang):
 <h2>التواصل</h2>
 {contact_box('شروط ' + name, 'لأي سؤال عن هذه الشروط')}"""
     return f"""<h1>Terms of Use</h1>
-<p class="date">Effective: {NEW_DOCS_DATE[1]}</p>
+<p class="date">Effective: {date[1]}</p>
 <p>By using {name} you agree to these terms.</p>
 <h2>License</h2>{lic}
 <h2>What the app is</h2><p>{NATURE_EN[k]}</p>
-<h2>Your data</h2><p>Your data is yours. See the <a href="../privacy/">Privacy Policy</a>.</p>
+<h2>Your data</h2>{data_en}
 <h2>Acceptable use</h2><p>Do not use the app against the law, or try to disrupt it.</p>
 <h2>Changes</h2><p>We may update these terms, and will change the effective date above when we do.</p>
 <h2>Contact</h2>{en_contact(name + ' terms', 'Questions about these terms')}"""
@@ -708,17 +729,18 @@ def documents():
     docpage('sakan', 'privacy', SAKAN_PRIVACY + contact_box('خصوصية سكن', 'لأي سؤال عن الخصوصية'), 'سياسة الخصوصية لسَكَن.')
 
     # hamish, satr: their own policies, verbatim; mihrab: written from its code. Support and terms written here.
-    for k in ('hamish', 'satr', 'mihrab'):
+    for k in ('hamish', 'satr', 'mihrab', 'safoof'):
         intro, faq = SUPPORT_AR[k]
         docpage(k, 'support', f'<h1>الدعم</h1><p>{intro}</p>{contact_box("دعم " + APPS[k]["name"])}<h2>أسئلة شائعة</h2>'
                 + ''.join(f'<details><summary>{q}</summary><p>{ans}</p></details>' for q, ans in faq), f'الدعم والأسئلة الشائعة لـ{APPS[k]["name"]}.')
+        if 'privacy' not in APPS[k]['docs']: continue   # safoof: its policy waits for a lawyer
         pri = (md_policy(k, 'ar') if k != 'mihrab'
                else MIHRAB_PRIVACY + contact_box('خصوصية مِحراب', 'لأي سؤال عن الخصوصية'))
         docpage(k, 'privacy', pri, f'سياسة الخصوصية لـ{APPS[k]["name"]}.')
 
     for k in APPS:
         if 'terms' not in APPS[k]['docs']: continue
-        if k in ('hamish', 'satr', 'mihrab'): docpage(k, 'terms', new_terms(k, 'ar'), f'شروط استخدام {APPS[k]["name"]}.')
+        if k in ('hamish', 'satr', 'mihrab', 'safoof'): docpage(k, 'terms', new_terms(k, 'ar'), f'شروط استخدام {APPS[k]["name"]}.')
         else: terms(k)
 
 # ---------------- docs centre ----------------
@@ -728,7 +750,7 @@ def docs_centre():
     for k, a in APPS.items():
         rows = [('صفحة العمل', 'Marketing URL', f'{DOMAIN}/{k}/')]
         rows += [(DOCNAMES[d][0], {'support': 'Support URL', 'privacy': 'Privacy Policy URL',
-                  'terms': 'Terms of Use (EULA)', 'accessibility': 'Accessibility'}[d], f'{DOMAIN}/{k}/{d}/') for d in a['docs']]
+                  'terms': 'Terms of Use (EULA)', 'accessibility': 'Accessibility', 'delete': 'Account deletion URL'}[d], f'{DOMAIN}/{k}/{d}/') for d in a['docs']]
         if a['store']: rows.append(('في App Store', 'App Store', a['store']))
         if a.get('play'): rows.append(('في Google Play', 'Google Play', a['play']))
         if a.get('apk'): rows += [('التحميل', 'APK', f'{DOMAIN}/{k}/apk/'), ('صفحة الإصدارات', 'Releases', SAKAN_REL)]
@@ -861,7 +883,7 @@ def en_exhibit(k):
     if a.get('play'): store += f'<a class="btn line" href="{a["play"]}">Get it on Google Play</a>'
     elif a.get('play') is None: store += '<span class="btn line" aria-disabled="true">Coming soon to Google Play</span>'
     docs = ''.join(f'<a class="doc" href="{d}/"><b>{DOCNAMES_EN[d][0]}</b><span>{docsub(k, d, True)}</span></a>' for d in a['docs'])
-    papers = (privacy_card('en', k, 'privacy/') + f'<h2 class="h2" style="margin-top:44px">{e["name"]} documents</h2><div class="docs-grid">{docs}</div>'
+    papers = (privacy_card('en', k, 'privacy/' if 'privacy' in a['docs'] else None) + f'<h2 class="h2" style="margin-top:44px">{e["name"]} documents</h2><div class="docs-grid">{docs}</div>'
               if a['docs'] else f'<p class="docs-later">The documents for {e["name"]} (support, privacy and terms) are published on launch day.</p>')
     film = film_block(k, 'en', f'../../{k}/') if k in FILMS else ''
     plats = G.load(k, a, e.get('caps', []), FOLD.get(k))
@@ -937,8 +959,9 @@ def en_documents():
         intro, faq = SUPPORT_EN[k]
         en_docpage(k, 'support', f'<h1>Support</h1><p>{intro}</p>{en_contact(APPS_EN[k]["name"] + " support")}<h2>FAQ</h2>'
                    + ''.join(f'<details><summary>{q}</summary><p>{ans}</p></details>' for q, ans in faq), f'Support and FAQs for {APPS_EN[k]["name"]}.')
-        if k in ('hamish', 'satr', 'mihrab'):
+        if k in ('hamish', 'satr', 'mihrab', 'safoof'):
             en_docpage(k, 'terms', new_terms(k, 'en'), f'Terms of use for {APPS_EN[k]["name"]}.')
+            if 'privacy' not in APPS[k]['docs']: continue
             en_docpage(k, 'privacy', md_policy(k, 'en') if k != 'mihrab'
                        else MIHRAB_PRIVACY_EN + en_contact('Mihrab privacy', 'Questions about privacy'), f'Privacy policy for {APPS_EN[k]["name"]}.')
         else: en_terms(k)
@@ -955,7 +978,7 @@ def en_documents():
 
 def en_docs_centre():
     rel = '../../'; blocks = ''
-    lbl = {'support': 'Support URL', 'privacy': 'Privacy Policy URL', 'terms': 'Terms of Use (EULA)', 'accessibility': 'Accessibility'}
+    lbl = {'support': 'Support URL', 'privacy': 'Privacy Policy URL', 'terms': 'Terms of Use (EULA)', 'accessibility': 'Accessibility', 'delete': 'Account deletion URL'}
     for k, a in APPS.items():
         e = APPS_EN[k]
         rows = [('Product page', 'Marketing URL', f'{DOMAIN}/en/{k}/')] + [(DOCNAMES_EN[d][0], lbl[d], f'{DOMAIN}/en/{k}/{d}/') for d in a['docs']]
@@ -1070,26 +1093,9 @@ if(navigator.clipboard){{navigator.clipboard.writeText(t).then(done,function(){{
     write(path + 'index.html', shell(rel, f'{t["title"]} | {"Labina" if en else "لبنة"}', t['lede'][:150], body, here='press/', path=path, lang=lang))
 
 def safoof_pages():
-    """/safoof/delete/ only: the account-deletion page Google Play asks for. No room yet (owner's call, 28 Nov 2026)."""
-    for lang in ('ar', 'en'):
-        en = lang == 'en'; rel = '../../../' if en else '../../'
-        name, tag = (SAFOOF['name_en'], SAFOOF['tag_en']) if en else (SAFOOF['name'], SAFOOF['tag'])
-        inner = (SAFOOF_DELETE_EN if en else SAFOOF_DELETE).replace('{mail}', mailto('Delete Safoof account' if en else 'حذف حساب سفوف'))
-        crumbs = (f'<a href="{rel}en/">Gallery</a> → {name} → Delete account' if en
-                  else f'<a href="{rel}">المعرض</a> ← {name} ← حذف الحساب')
-        body = f'''<main id="main"><div class="wrap narrow">
-<div class="dochead">
-  <p class="crumbs">{crumbs}</p>
-  <div class="who"><img src="{rel}assets/safoof-icon.webp" alt="" width="52" height="52"><div><b>{name}</b><span>{tag}</span></div></div>
-</div>
-<article class="prose">
-{inner.strip()}
-</article>
-</div></main>'''
-        path = ('en/' if en else '') + 'safoof/delete/'
-        title = f'Delete account | {name}' if en else f'حذف الحساب | {name}'
-        desc = 'How to delete your Safoof account and data.' if en else 'طريقة حذف حساب سفوف وبياناته.'
-        write(path + 'index.html', shell(rel, title, desc, body, app='safoof', path=path, lang=lang).replace('og-safoof.png', 'og-labina.png'))  # no share image of its own yet
+    """/safoof/delete/: the account-deletion page Google Play asks for, as one of the room's documents."""
+    docpage('safoof', 'delete', SAFOOF_DELETE.replace('{mail}', mailto('حذف حساب سفوف')), 'طريقة حذف حساب سفوف وبياناته.')
+    en_docpage('safoof', 'delete', SAFOOF_DELETE_EN.replace('{mail}', mailto('Delete Safoof account')), 'How to delete your Safoof account and data.')
 
 def build():
     # the output is a dedicated folder we own entirely; never the repo itself

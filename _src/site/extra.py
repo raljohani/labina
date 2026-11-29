@@ -77,8 +77,10 @@ def privacy_card(lang, k, href):
     note = PRIV_NOTE[lang].get(k, '')
     head = 'ملصق الخصوصية' if lang == 'ar' else 'Privacy label'
     more = 'اقرأ السياسة كاملة' if lang == 'ar' else 'Read the full policy'
+    later = 'السياسة الكاملة تُنشر قبل الإطلاق' if lang == 'ar' else 'Full policy published before launch'
+    link = f'<a href="{href}">{more}</a>' if href else f'<span>{later}</span>'
     return (f'<section class="pcard" aria-label="{head}"><div class="pc-head"><b>{head}</b>'
-            f'<a href="{href}">{more}</a></div><div class="pc-grid">{rows}</div>'
+            f'{link}</div><div class="pc-grid">{rows}</div>'
             + (f'<p class="pc-note">{note}</p>' if note else '') + '</section>')
 
 # ---------- English content ----------
@@ -111,7 +113,8 @@ APPS_EN = {
    caps=['Every riyal recorded', 'Before you pay', 'The contractor\'s account', 'The house wall', 'Reading the invoice']),
 }
 DOCNAMES_EN = {'support': ('Support', 'Contact us and FAQs'), 'privacy': ('Privacy Policy', 'What the app collects, and does not'),
-               'terms': ('Terms of Use', 'License and subscriptions'), 'accessibility': ('Accessibility', 'What the app supports today')}
+               'terms': ('Terms of Use', 'License and subscriptions'), 'accessibility': ('Accessibility', 'What the app supports today'),
+               'delete': ('Delete account', 'Delete your data and account')}
 
 SUPPORT_EN = {
  'mizan': ('Found a bug, a bank message Mizan did not recognise, or have a suggestion? Write to us. If it is about a bank message, send its text after removing any account or card number.', [
@@ -628,3 +631,40 @@ SAFOOF_DELETE_EN = '''<h1>Delete your Safoof account and data</h1>
 <li>What your circle members' phones received before the deletion: it stays on their phones.</li>
 <li>Backups, exported files and reports that you saved or sent yourself.</li>
 </ul>'''
+
+
+# ---------- Safoof: the room (owner's go-ahead, 29 Nov 2026). Texts from ~/Desktop/سفوف/docs/المتجر/, variant B
+# (no care circle in the first release); only what is built today. No privacy page until the lawyer's review.
+APPS_EN['safoof'] = dict(no='8', name='Safoof', tag='Your medicine, on time, for you and those you care for.',
+   meta='Coming soon to iPhone, iPad and Android',
+   about=['A medicine reminder and organiser, Arabic first with full English. It reminds you to take your medicine on time, is easy for seniors, and keeps your medicines and those of the people you care for in one place. It is a reminder and organising tool, not a medical device: it does not diagnose or set doses, and it does not replace your doctor or pharmacist.'],
+   features=['A notification at the set time, then an alarm that rings if the dose is not logged. You decide how important each medicine\'s timing is.',
+             'Reminder readiness: a check that tells you if something on your phone may stop reminders, such as battery saving or a muted sound, with a button to fix each one.',
+             'Simple mode for seniors: large text, one screen and one button: "I took my medicine".',
+             'Set a clock time, or tie a dose to your day: after breakfast, before bed. And a heads-up before the box runs out.',
+             'Manage your child\'s or a parent\'s medicines from your own phone, each in a separate profile.',
+             'No account, no ads, no tracking, and your data is encrypted on your phone.'],
+   caps=[])
+DOCNAMES_EN_SUB['safoof'] = {'terms': 'License and use'}
+SUPPORT_AR['safoof'] = ('التذكير لم يصلك، أو عندك سؤال أو اقتراح؟ راسلنا، واذكر نوع هاتفك وما حدث. ولا ترسل في الرسالة أسماء أدويتك ولا معلوماتك الصحية.', [
+   ('التذكير لم يرنّ، أو وصل متأخرًا', 'افتح «المزيد» ثم «جاهزية التذكير». الصفحة تفحص هاتفك وتقول ما وجدته، ومع كل مشكلة زر «أصلحه». أكثر الأسباب: الإشعارات متوقفة للبرنامج، أو الهاتف يوقفه لتوفير البطارية، أو صوت المنبّه منخفض، أو وضع التركيز يخفي الإشعارات، أو مرّت أيام لم يُفتح فيها البرنامج. بعد الإصلاح اضغط «جرّب التذكير الآن» وتأكد أنك تسمعه.'),
+   ('هاتفي يوقف التذكير لتوفير البطارية', 'في «جاهزية التذكير» اضغط «أصلحه» بجانب جملة البطارية، فتظهر «خطوات هاتفك»: خطوات قصيرة بحسب شركة الهاتف. وإن لم تجد الاسم نفسه فابحث في إعدادات الهاتف عن «البطارية» ثم عن اسم البرنامج.'),
+   ('كيف أغيّر موعد دواء؟', 'إن ربطت الدواء بالفطور أو النوم، فغيّر الوقت من «المزيد» ثم «مواعيد يومي»، وكل الأدوية المربوطة به تتبعه. ولموعد دواء واحد: افتح «أدويتي»، ثم الدواء، واضغط «انقله إلى الأرشيف»، ثم أضفه من جديد بالموعد الجديد، ويبقى سجلّه القديم في الأرشيف. وإن لم تكن متأكدًا من الموعد المناسب فاسأل الطبيب أو الصيدلي.'),
+   ('هل ترون أدويتي؟', 'لا. بياناتك مشفّرة على هاتفك. والبرنامج يعمل بلا حساب، ولا إعلانات فيه، ولا تتبّع، ولا برامج تحليل.'),
+   ('ماذا ترى عائلتي؟', 'تستطيع أن تدير أدوية طفلك أو أحد والديك من هاتفك أنت في ملف مستقل، ويرنّ تذكيرهم عندك. ولا يرى أحد غيرك ما في هاتفك.'),
+   ('كيف أحذف بياناتي؟', '«المزيد» ثم «حذف كل بياناتي». تُحذف أدويتك وسجلّك وتذكيراتك من هذا الهاتف، ولا يمكن التراجع. والتفاصيل في <a href="../delete/">صفحة الحذف</a>.'),
+   ('هل يغني البرنامج عن الطبيب؟', 'لا. سفوف أداة تذكير وتنظيم، وليس جهازًا طبيًّا. لا يشخّص ولا يحدد جرعة، ولا يغني عن الطبيب أو الصيدلي. وفي الحالات الطارئة اتصل برقم الطوارئ في بلدك.')])
+SUPPORT_EN['safoof'] = ('A reminder did not reach you, or you have a question or a suggestion? Write to us, and mention your phone and what happened. Please do not include your medicine names or health information.', [
+   ('A reminder did not ring, or came late', 'Open More, then Reminder readiness. The page checks your phone and says what it found, with a Fix button beside each problem. The most common causes: notifications are off for the app, the phone stops it to save battery, the alarm volume is low, Focus is hiding notifications, or the app has not been opened for several days. After fixing, tap "Try a reminder now" and make sure you can hear it.'),
+   ('My phone stops reminders to save battery', 'In Reminder readiness, tap Fix beside the battery line to see "Steps for your phone": short steps for your phone\'s maker. If you cannot find the same name, look in your phone\'s settings for Battery, then for the app\'s name.'),
+   ('How do I change a medicine\'s time?', 'If a medicine is tied to breakfast or bedtime, change the time in More, then "My daily times", and every medicine tied to it follows. For one medicine: open Medicines, then the medicine, tap Archive, then add it again with the new time; its old history stays in the archive. If you are not sure of the right time, ask your doctor or pharmacist.'),
+   ('Can you see my medicines?', 'No. Your data is encrypted on your phone. The app works without an account, with no ads, no tracking and no analytics.'),
+   ('What can my family see?', 'You can manage your child\'s or a parent\'s medicines from your own phone in a separate profile, and their reminders ring on your phone. No one else sees what is on your phone.'),
+   ('How do I delete my data?', 'More, then "Delete all my data". Your medicines, history and reminders are deleted from this phone, and this cannot be undone. Details are on the <a href="../delete/">deletion page</a>.'),
+   ('Does the app replace my doctor?', 'No. Safoof is a reminder and organizing tool, not a medical device. It does not diagnose or set doses, and it does not replace your doctor or pharmacist. In an emergency, call your local emergency number.')])
+NATURE_AR['safoof'] = 'سفوف أداة تذكير وتنظيم، وليس جهازًا طبيًّا. لا يشخّص ولا يحدد جرعة، ولا يغني عن الطبيب أو الصيدلي. وهو يسجّل ما تكتبه أنت كما هو، فراجع أسماء أدويتك ومواعيدها مع طبيبك أو صيدليك.'
+NATURE_EN['safoof'] = 'Safoof is a reminder and organizing tool, not a medical device. It does not diagnose or set doses, and it does not replace your doctor or pharmacist. It records what you enter as it is, so check your medicine names and times with your doctor or pharmacist.'
+PRIV['ar']['safoof'] = [('البيانات المجموعة', 'لا شيء'), ('الحساب', 'لا يلزم'), ('الإعلانات والتتبّع', 'لا يوجد'), ('أين تُحفظ', 'على هاتفك، مشفّرة')]
+PRIV['en']['safoof'] = [('Data collected', 'None'), ('Account', 'Not needed'), ('Ads & tracking', 'None'), ('Stored', 'On your phone, encrypted')]
+PRIV_NOTE['ar']['safoof'] = 'دائرة العائلة اختيارية، وتحتاج دخولًا بحساب. وما يُرفع منها إلى الخادم صناديق مشفّرة لا يقرؤها الخادم. وطريقة حذف الحساب في صفحة «حذف الحساب».'
+PRIV_NOTE['en']['safoof'] = 'The family circle is optional and needs a sign-in. What it uploads to the server is encrypted boxes the server cannot read. How to delete the account is on the Delete account page.'

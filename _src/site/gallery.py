@@ -44,7 +44,7 @@ def load(k, a, en_caps, fold):
     synced = json.load(open(p, encoding='utf-8'))['platforms'] if os.path.exists(p) else {}
     # stand-ins: the room's current shots, and its fold set
     seed = {'mizan': 'iphone', 'sana': 'iphone', 'midmak': 'iphone', 'sakan': 'android-tv',
-            'mihrab': 'android-tv', 'hamish': 'iphone', 'satr': 'android-fold'}[k]
+            'mihrab': 'android-tv', 'hamish': 'iphone', 'satr': 'android-fold', 'safoof': 'iphone'}[k]
     w, h = a.get('shape') or ((1280, 720) if a.get('tv') else (660, 1434))
     plats = {}
     if a['shots']:
