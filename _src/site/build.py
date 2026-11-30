@@ -159,7 +159,7 @@ APPS = {
              'بلا حساب ولا إعلانات ولا تتبّع، وبياناتك مشفّرة على هاتفك.'],
    shots=[('safoof-01-today','شاشة اليوم'),('safoof-05-senior-mode','وضع كبار السن'),('safoof-02-medicines','قائمة الأدوية'),
           ('safoof-06-family','العائلة'),('safoof-08-doctor-report','تقرير للطبيب')],
-   phone=True, docs=['support','terms','delete'], subs=False),
+   phone=True, docs=['support','privacy','terms','delete'], subs=False),
 }
 DOCNAMES ={'support': ('الدعم', 'تواصل معنا وأسئلة شائعة'),
             'privacy': ('سياسة الخصوصية', 'ما يجمعه التطبيق، ولا يجمعه'),
@@ -735,7 +735,7 @@ def documents():
         intro, faq = SUPPORT_AR[k]
         docpage(k, 'support', f'<h1>الدعم</h1><p>{intro}</p>{contact_box("دعم " + APPS[k]["name"])}<h2>أسئلة شائعة</h2>'
                 + ''.join(f'<details><summary>{q}</summary><p>{ans}</p></details>' for q, ans in faq), f'الدعم والأسئلة الشائعة لـ{APPS[k]["name"]}.')
-        if 'privacy' not in APPS[k]['docs']: continue   # safoof: its policy waits for a lawyer
+        if 'privacy' not in APPS[k]['docs']: continue
         pri = (md_policy(k, 'ar') if k != 'mihrab'
                else MIHRAB_PRIVACY + contact_box('خصوصية مِحراب', 'لأي سؤال عن الخصوصية'))
         docpage(k, 'privacy', pri, f'سياسة الخصوصية لـ{APPS[k]["name"]}.')
@@ -872,7 +872,7 @@ works.forEach(function(w){{io.observe(w)}});
 dots.forEach(function(d,i){{d.addEventListener('click',function(){{works[i].scrollIntoView({{behavior:rm?'auto':'smooth',inline:'center',block:'nearest'}})}})}});
 }})();
 </script>"""
-    write('en/index.html', shell(rel, 'Labina | A gallery of Arabic apps', 'The works of Labina: Mizan, Sana, Midmak, Sakan, Mihrab, Hamish and Satr, Arabic apps for iPhone, Android and the TV, with support, privacy and terms pages.', body, here='', dark_top=True, path='en/', lang='en'))
+    write('en/index.html', shell(rel, 'Labina | A gallery of Arabic apps', 'The works of Labina: Mizan, Sana, Midmak, Sakan, Mihrab, Hamish, Satr and Safoof, Arabic apps for iPhone, Android and the TV, with support, privacy and terms pages.', body, here='', dark_top=True, path='en/', lang='en'))
 
 def en_exhibit(k):
     a, e = APPS[k], APPS_EN[k]; rel = '../../'

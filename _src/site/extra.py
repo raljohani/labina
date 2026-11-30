@@ -603,38 +603,38 @@ FOLD['hamish'] = dict(
 
 # سفوف: صفحة حذف الحساب والبيانات وحدها (طلب المالك ٢٠٢٦-١١-٢٨). لا قاعة ولا سياسة خصوصية حتى تُعتمد مسودتها.
 # الحقائق من جلسة سفوف: الحذف داخل البرنامج يمسح الهاتف؛ وحذف الحساب والدائرة من الخادم بطلب بريدي حتى يُبنى في البرنامج.
-SAFOOF = dict(name='سفوف', tag='تذكير بالأدوية وإدارتها، ودائرة للعائلة.',
-              name_en='Safoof', tag_en='Medicine reminders and management, with a family circle.')
+SAFOOF = dict(name='سفوف', tag='تذكير بالأدوية وإدارتها، ومجموعة للعائلة.',
+              name_en='Safoof', tag_en='Medicine reminders and management, with a family group.')
 SAFOOF_DELETE = '''<h1>حذف حساب سفوف وبياناته</h1>
-<p>سفوف يعمل بلا حساب، وكل ما تدخله فيه محفوظ على هاتفك مشفّرًا. ولا يُنشأ حساب إلا لمن يستعمل <b>دائرة العائلة</b>، بالدخول بحساب Google. وما يُرفع إلى الخادم من الدائرة صناديق مشفّرة لا يقرؤها الخادم.</p>
+<p>سفوف يعمل بلا حساب، وكل ما تدخله فيه محفوظ على هاتفك مشفّرًا. ولا يُنشأ حساب إلا لمن يستعمل <b>مجموعة العائلة</b>، بالدخول بحساب Google. وما يُرفع إلى الخادم من المجموعة صناديق مشفّرة لا يقرؤها الخادم.</p>
 <h2>١. بياناتك على الهاتف: من داخل البرنامج</h2>
 <p>افتح سفوف، ثم <b>«المزيد» ← «حذف كل بياناتي»</b>. يُحذف كل ما على هاتفك، ولا يمكن التراجع. وحذف البرنامج من الهاتف يحذفها أيضًا.</p>
-<h2>٢. حسابك ودائرتك على الخادم: بطلب منك، ولو بلا البرنامج</h2>
+<h2>٢. حسابك ومجموعتك على الخادم: بطلب منك، ولو بلا البرنامج</h2>
 <p>إن فقدت هاتفك أو حذفت البرنامج، فراسلنا على <a href="{mail}">support@labina.app</a> بعنوان «حذف حساب سفوف»، واذكر في رسالتك <b>بريد حساب Google الذي دخلت به</b> في البرنامج.</p>
-<p><b>ما يُحذف:</b> حسابك، وعضويتك في كل دائرة أنت فيها، والدوائر التي تملكها بكل قيودها. ولا نحتفظ بشيء منها بعد الحذف.</p>
+<p><b>ما يُحذف:</b> حسابك، وعضويتك في كل مجموعة أنت فيها، والمجموعات التي تملكها بكل قيودها. ولا نحتفظ بشيء منها بعد الحذف.</p>
 <h2>ما لا نستطيع حذفه</h2>
 <ul>
 <li>ما على هاتفك أنت: احذفه من البرنامج كما في البند الأول.</li>
-<li>ما استلمته هواتف أعضاء دائرتك قبل الحذف: يبقى على هواتفهم.</li>
-<li>النسخ الاحتياطية والملفات المصدّرة والتقارير التي حفظتها أو أرسلتها بنفسك.</li>
+<li>ما استلمته هواتف أعضاء مجموعتك قبل الحذف: يبقى على هواتفهم.</li>
+<li>النسخ الاحتياطية وملفات البيانات والتقارير التي حفظتها أو أرسلتها بنفسك.</li>
 </ul>'''
 SAFOOF_DELETE_EN = '''<h1>Delete your Safoof account and data</h1>
-<p>Safoof works without an account, and everything you enter is kept on your phone, encrypted. An account is created only for people who use the <b>family circle</b>, by signing in with Google. What the circle uploads to the server is encrypted boxes that the server cannot read.</p>
+<p>Safoof works without an account, and everything you enter is kept on your phone, encrypted. An account is created only for people who use the <b>family group</b>, by signing in with Google. What the group uploads to the server is encrypted boxes that the server cannot read.</p>
 <h2>1. Your data on the phone: inside the app</h2>
 <p>Open Safoof, then <b>More → Delete all my data</b>. Everything on your phone is deleted, and this cannot be undone. Deleting the app from your phone also deletes it.</p>
-<h2>2. Your account and circle on the server: on request, even without the app</h2>
+<h2>2. Your account and group on the server: on request, even without the app</h2>
 <p>If you lost your phone or deleted the app, write to us at <a href="{mail}">support@labina.app</a> with the subject "Delete Safoof account", and include <b>the Google account email you signed in with</b> in the app.</p>
-<p><b>What is deleted:</b> your account, your membership in every circle you belong to, and the circles you own with all their entries. We keep nothing of them after deletion.</p>
+<p><b>What is deleted:</b> your account, your membership in every group you belong to, and the groups you own with all their entries. We keep nothing of them after deletion.</p>
 <h2>What we cannot delete</h2>
 <ul>
 <li>What is on your own phone: delete it inside the app, as in step 1.</li>
-<li>What your circle members' phones received before the deletion: it stays on their phones.</li>
-<li>Backups, exported files and reports that you saved or sent yourself.</li>
+<li>What your group members' phones received before the deletion: it stays on their phones.</li>
+<li>Backups, data files and reports that you saved or sent yourself.</li>
 </ul>'''
 
 
 # ---------- Safoof: the room (owner's go-ahead, 29 Nov 2026). Texts from ~/Desktop/سفوف/docs/المتجر/, variant B
-# (no care circle in the first release); only what is built today. No privacy page until the lawyer's review.
+# (no care circle in the first release); only what is built today. Privacy page published 30 Nov 2026 at the owner's order (lawyer review still pending).
 APPS_EN['safoof'] = dict(no='8', name='Safoof', tag='Your medicine, on time, for you and those you care for.',
    meta='Coming soon to iPhone, iPad and Android',
    about=['A medicine reminder and organiser, Arabic first with full English. It reminds you to take your medicine on time, is easy for seniors, and keeps your medicines and those of the people you care for in one place. It is a reminder and organising tool, not a medical device: it does not diagnose or set doses, and it does not replace your doctor or pharmacist.'],
@@ -666,5 +666,5 @@ NATURE_AR['safoof'] = 'سفوف أداة تذكير وتنظيم، وليس جه
 NATURE_EN['safoof'] = 'Safoof is a reminder and organizing tool, not a medical device. It does not diagnose or set doses, and it does not replace your doctor or pharmacist. It records what you enter as it is, so check your medicine names and times with your doctor or pharmacist.'
 PRIV['ar']['safoof'] = [('البيانات المجموعة', 'لا شيء'), ('الحساب', 'لا يلزم'), ('الإعلانات والتتبّع', 'لا يوجد'), ('أين تُحفظ', 'على هاتفك، مشفّرة')]
 PRIV['en']['safoof'] = [('Data collected', 'None'), ('Account', 'Not needed'), ('Ads & tracking', 'None'), ('Stored', 'On your phone, encrypted')]
-PRIV_NOTE['ar']['safoof'] = 'دائرة العائلة اختيارية، وتحتاج دخولًا بحساب. وما يُرفع منها إلى الخادم صناديق مشفّرة لا يقرؤها الخادم. وطريقة حذف الحساب في صفحة «حذف الحساب».'
-PRIV_NOTE['en']['safoof'] = 'The family circle is optional and needs a sign-in. What it uploads to the server is encrypted boxes the server cannot read. How to delete the account is on the Delete account page.'
+PRIV_NOTE['ar']['safoof'] = 'مجموعة العائلة اختيارية، وتحتاج دخولًا بحساب. وما يُرفع منها إلى الخادم صناديق مشفّرة لا يقرؤها الخادم. وطريقة حذف الحساب في صفحة «حذف الحساب».'
+PRIV_NOTE['en']['safoof'] = 'The family group is optional and needs a sign-in. What it uploads to the server is encrypted boxes the server cannot read. How to delete the account is on the Delete account page.'
