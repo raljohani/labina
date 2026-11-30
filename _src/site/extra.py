@@ -606,11 +606,11 @@ FOLD['hamish'] = dict(
 SAFOOF = dict(name='سفوف', tag='تذكير بالأدوية وإدارتها، ومجموعة للعائلة.',
               name_en='Safoof', tag_en='Medicine reminders and management, with a family group.')
 SAFOOF_DELETE = '''<h1>حذف حساب سفوف وبياناته</h1>
-<p>سفوف يعمل بلا حساب، وكل ما تدخله فيه محفوظ على هاتفك مشفّرًا. ولا يُنشأ حساب إلا لمن يستعمل <b>مجموعة العائلة</b>، بالدخول بحساب Google. وما يُرفع إلى الخادم من المجموعة صناديق مشفّرة لا يقرؤها الخادم.</p>
+<p>سفوف يعمل بلا حساب، وكل ما تدخله فيه محفوظ على هاتفك مشفّرًا. ولا يُنشأ حساب إلا لمن يستعمل <b>مجموعة العائلة</b>، بالدخول بحساب Apple. وما يُرفع إلى الخادم من المجموعة صناديق مشفّرة لا يقرؤها الخادم.</p>
 <h2>١. بياناتك على الهاتف: من داخل البرنامج</h2>
 <p>افتح سفوف، ثم <b>«المزيد» ← «حذف كل بياناتي»</b>. يُحذف كل ما على هاتفك، ولا يمكن التراجع. وحذف البرنامج من الهاتف يحذفها أيضًا.</p>
 <h2>٢. حسابك ومجموعتك على الخادم: بطلب منك، ولو بلا البرنامج</h2>
-<p>إن فقدت هاتفك أو حذفت البرنامج، فراسلنا على <a href="{mail}">support@labina.app</a> بعنوان «حذف حساب سفوف»، واذكر في رسالتك <b>بريد حساب Google الذي دخلت به</b> في البرنامج.</p>
+<p>إن فقدت هاتفك أو حذفت البرنامج، فراسلنا على <a href="{mail}">support@labina.app</a> بعنوان «حذف حساب سفوف»، واذكر في رسالتك <b>بريد حساب Apple الذي دخلت به</b> في البرنامج (أو البريد البديل إن اخترت عند الدخول إخفاء بريدك).</p>
 <p><b>ما يُحذف:</b> حسابك، وعضويتك في كل مجموعة أنت فيها، والمجموعات التي تملكها بكل قيودها. ولا نحتفظ بشيء منها بعد الحذف.</p>
 <h2>ما لا نستطيع حذفه</h2>
 <ul>
@@ -619,11 +619,11 @@ SAFOOF_DELETE = '''<h1>حذف حساب سفوف وبياناته</h1>
 <li>النسخ الاحتياطية وملفات البيانات والتقارير التي حفظتها أو أرسلتها بنفسك.</li>
 </ul>'''
 SAFOOF_DELETE_EN = '''<h1>Delete your Safoof account and data</h1>
-<p>Safoof works without an account, and everything you enter is kept on your phone, encrypted. An account is created only for people who use the <b>family group</b>, by signing in with Google. What the group uploads to the server is encrypted boxes that the server cannot read.</p>
+<p>Safoof works without an account, and everything you enter is kept on your phone, encrypted. An account is created only for people who use the <b>family group</b>, by signing in with Apple. What the group uploads to the server is encrypted boxes that the server cannot read.</p>
 <h2>1. Your data on the phone: inside the app</h2>
 <p>Open Safoof, then <b>More → Delete all my data</b>. Everything on your phone is deleted, and this cannot be undone. Deleting the app from your phone also deletes it.</p>
 <h2>2. Your account and group on the server: on request, even without the app</h2>
-<p>If you lost your phone or deleted the app, write to us at <a href="{mail}">support@labina.app</a> with the subject "Delete Safoof account", and include <b>the Google account email you signed in with</b> in the app.</p>
+<p>If you lost your phone or deleted the app, write to us at <a href="{mail}">support@labina.app</a> with the subject "Delete Safoof account", and include <b>the Apple account email you signed in with</b> in the app (or the relay address, if you chose to hide your email when signing in).</p>
 <p><b>What is deleted:</b> your account, your membership in every group you belong to, and the groups you own with all their entries. We keep nothing of them after deletion.</p>
 <h2>What we cannot delete</h2>
 <ul>
