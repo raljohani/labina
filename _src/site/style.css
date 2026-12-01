@@ -33,7 +33,16 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--kufi);font-weight:700;font-size:21px;line-height:1}
 .brand .mk{width:24px;height:24px;flex:none}
 .mk .ink,.wm .ink{fill:currentColor}.wm .hk{fill:currentColor;opacity:.62}.mk .lamp,.wm .lamp{fill:var(--lantern)}
-.sig{flex-basis:100%;margin-bottom:18px;color:var(--ink)}.sig .wm{width:120px;height:auto;display:block}
+.sig{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-bottom:18px;color:var(--ink)}.sig .wm{width:120px;height:auto;display:block}
+/* «الدار والصانع»: Labina's wordmark, then the maker's R signature */
+.maker{display:flex;align-items:center;gap:14px}
+.maker-rule{width:1px;align-self:stretch;min-height:44px;background:#C2A878}
+.maker-by{font-size:14px;color:var(--ink3)}
+.rj{display:inline-flex;align-items:center;font-family:Montserrat,var(--latin);font-weight:500;font-size:17px;letter-spacing:.2em;line-height:1;color:var(--ink);white-space:nowrap}
+.rj-r{color:#C2A878}
+.rj-d{width:4px;height:4px;background:#C2A878;transform:rotate(45deg);margin:0 .35em 0 .15em}
+.rj-o{width:1.05em;height:1.05em;margin-right:.2em;display:block}
+@media (max-width:620px){.maker-rule{display:none}}
 .bar nav{display:flex;gap:22px;font-family:var(--kufi);font-size:14px}
 .bar nav a{text-decoration:none;opacity:.75}
 .bar nav a:hover,.bar nav a[aria-current]{opacity:1}

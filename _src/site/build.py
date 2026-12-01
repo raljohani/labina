@@ -29,7 +29,9 @@ EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700'
-         '&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">')
+         '&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">'
+         # the owner's signature R◆ALJ◉HANI is set in Montserrat Medium (the owner's identity rule); only its letters load
+         '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&text=RALJOHNI&display=swap" rel="stylesheet">')
 
 # the Labina identity: square-kufic wordmark + mark (see _src/brand)
 sys.path.insert(0, BRAND)
@@ -41,6 +43,17 @@ def _cells(cells, gold, cls_ink='ink', cls_lamp='lamp'):
 MARK = (f'<svg class="mk" viewBox="0 0 30 30" aria-hidden="true">{_cells(_logo.MARK_C, _logo.MARK_G)}</svg>')
 _wc, _wd = _word(); _wc = {(x, y-1) for x, y in _wc}; _wd = {(x, y-1) for x, y in _wd}
 WORDMARK = f'<svg class="wm" viewBox="{_logo.VB}" role="img" aria-label="لَبِنَة">{_cells(_wc, _wd)}{_logo.harakat(cls="hk")}</svg>'
+# «الدار والصانع» (owner's choice, 1 Dec 2026): Labina's wordmark, a gold hairline, then «بواسطة» and the owner's
+# R signature R◆ALJ◉HANI — the mini seal of the owner's personal identity stands for the O. Colours are the owner's: gold #C2A878, green #29504D.
+_MINI_SEAL = ('<svg class="rj-o" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196" fill="#29504D"/>'
+              '<circle cx="200" cy="200" r="170" fill="none" stroke="#C2A878" stroke-width="12"/>'
+              '<polygon points="340,200 200,340 60,200 200,60" fill="none" stroke="#C2A878" stroke-width="14"/>'
+              '<polygon points="299,101 299,299 101,299 101,101" fill="none" stroke="#C2A878" stroke-width="14"/>'
+              '<circle cx="200" cy="200" r="34" fill="#C2A878"/></svg>')
+def maker_sig(by):
+    return (f'<span class="maker"><span class="maker-rule" aria-hidden="true"></span><span class="maker-by">{by}</span>'
+            f'<span class="rj" dir="ltr" lang="en" role="img" aria-label="R. Aljohani"><span class="rj-r">R</span>'
+            f'<span class="rj-d"></span>ALJ{_MINI_SEAL}HANI</span></span>')
 FAVICON = _logo.mark('#ECEDEA', '#EDB230', '#0E1110', pad=7)
 
 APPS = {
@@ -230,9 +243,9 @@ def write(path, html):
 
 T = {
  'ar': dict(nav=('المعرض','الوثائق','تواصل'), skip='انتقل إلى المحتوى', brand='لبنة', navlabel='الموقع',
-            foot='© ٢٠٢٦ لبنة. صُنعت هذه الأعمال بعناية، لبنةً لبنة.', quick='روابط سريعة', press='الملف الصحفي', switch='English', switch_lang='en'),
+            foot='© ٢٠٢٦ لبنة. صُنعت هذه الأعمال بعناية، لبنةً لبنة.', quick='روابط سريعة', by='بواسطة', press='الملف الصحفي', switch='English', switch_lang='en'),
  'en': dict(nav=('Gallery','Documents','Contact'), skip='Skip to content', brand='Labina', navlabel='Site',
-            foot='© 2026 Labina. Made with care, brick by brick.', quick='Quick links', press='Press kit', switch='العربية', switch_lang='ar'),
+            foot='© 2026 Labina. Made with care, brick by brick.', quick='Quick links', by='by', press='Press kit', switch='العربية', switch_lang='ar'),
 }
 STORE_ID = {'mizan': '6808957329', 'sana': '6812705355', 'midmak': '6820624449', 'hamish': '6839603975', 'safoof': '6840886751'}
 
@@ -287,7 +300,7 @@ def shell(rel, title, desc, body, here=None, app=None, dark_top=False, path='', 
 </div></header>
 {body}
 <footer class="site" id="contact"><div class="wrap">
-  <div class="sig">{WORDMARK}</div>
+  <div class="sig">{WORDMARK}{maker_sig(t['by'])}</div>
   <span>{t['foot']}</span>
   <nav aria-label="{t['quick']}"><a href="{base}docs/">{t['nav'][1]}</a><a href="{base}press/">{t['press']}</a><a href="{mailto(mail_subject)}" class="latin">{EMAIL}</a></nav>
 </div></footer>
