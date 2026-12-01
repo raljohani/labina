@@ -148,8 +148,8 @@ APPS = {
  'safoof': dict(
    no='٨', name='سفوف', latin='Safoof', year='٢٠٢٦',
    tag='دواؤك في وقته، لك ولمن ترعاه.',
-   meta='قريبًا لآيفون وآيباد وأندرويد', play=False,
-   store=None, soon=('قريبًا', 'Coming soon'),
+   meta='تطبيق لآيفون وآيباد، وقريبًا على Google Play', play=None,
+   store='https://apps.apple.com/app/id6840886751',
    about=['تطبيق لتذكير الدواء وإدارته، بالعربية أولًا. يذكّرك بدوائك في وقته، ويسهل على كبار السن، ويجمع أدويتك وأدوية من ترعاه في مكان واحد. وهو أداة تذكير وتنظيم، وليس جهازًا طبيًّا: لا يشخّص ولا يحدد جرعة، ولا يغني عن الطبيب أو الصيدلي.'],
    features=['إشعار في الموعد، ثم إنذار يرنّ إن لم تُسجَّل الجرعة. وأنت من يحدد أهمية موعد كل دواء.',
              '«جاهزية التذكير»: فحص يخبرك إن كان في هاتفك ما قد يوقف التذكير، كتوفير البطارية أو صوت مكتوم، ومع كل مشكلة زر يصلحها.',
@@ -234,7 +234,7 @@ T = {
  'en': dict(nav=('Gallery','Documents','Contact'), skip='Skip to content', brand='Labina', navlabel='Site',
             foot='© 2026 Labina. Made with care, brick by brick.', quick='Quick links', press='Press kit', switch='العربية', switch_lang='ar'),
 }
-STORE_ID = {'mizan': '6808957329', 'sana': '6812705355', 'midmak': '6820624449'}
+STORE_ID = {'mizan': '6808957329', 'sana': '6812705355', 'midmak': '6820624449', 'hamish': '6839603975', 'safoof': '6840886751'}
 
 def shell(rel, title, desc, body, here=None, app=None, dark_top=False, path='', lang='ar'):
     """rel: prefix back to the site root. path: this page's path from the root (en pages start with en/)."""
@@ -1009,7 +1009,7 @@ if(navigator.clipboard){{navigator.clipboard.writeText(t).then(done,function(){{
 # ================= press kit =================
 PRESS_TXT = {
  'ar': dict(title='الملف الصحفي', crumb='المعرض', lede='كل ما تحتاجه للكتابة عن لبنة وأعمالها أو الإعلان عنها: الشعار، والأيقونات، واللقطات بدقتها الكاملة، ووصف جاهز لكل تطبيق. استعملها بحرية في المقالات والمراجعات والإعلانات.',
-            about_h='عن لبنة', about='لبنة استوديو سعودي صغير يصنع تطبيقات عربية لآيفون وأندرويد والتلفاز. تعمل تطبيقاته على جهاز المستخدم، بلا حسابات ولا إعلانات ولا تتبّع، وأعماله اليوم: ميزان لإدارة المصاريف من رسائل البنك، وسنا لأسماء الله الحسنى، ومدماك لتوثيق بناء البيت، وسَكَن شاشة توقف للتلفاز تعرف يومك، ومِحراب لمواقيت الصلاة على شاشة المسجد، وهامِش لقراءة الكتب والتعليق عليها، وسطر دفتر كتابة للأجهزة القابلة للطي (الثلاثة الأخيرة قريبًا).',
+            about_h='عن لبنة', about='لبنة استوديو سعودي صغير يصنع تطبيقات عربية لآيفون وأندرويد والتلفاز. تعمل تطبيقاته على جهاز المستخدم، بلا حسابات ولا إعلانات ولا تتبّع، وأعماله اليوم: ميزان لإدارة المصاريف من رسائل البنك، وسنا لأسماء الله الحسنى، ومدماك لتوثيق بناء البيت، وسَكَن شاشة توقف للتلفاز تعرف يومك، ومِحراب لمواقيت الصلاة على شاشة المسجد، وهامِش لقراءة الكتب والتعليق عليها، وسطر دفتر كتابة للأجهزة القابلة للطي، وسفوف لتذكير الدواء وإدارته (مِحراب وسطر قريبًا).',
             logo_h='الشعار', logo_p='الشعار كلمة «لبنة» مبنية بالخط الكوفي المربّع، كل خلية فيها لبنة، ونقاطها بلون القنديل، وحركاتها لبنات مائلة لم تستقرّ بعد في الجدار. والعلامة المختصرة حرف اللام واللبنة الأولى.',
             on_light='على الفاتح', on_dark='على الداكن', icon='الأيقونة', mono='أحادي اللون',
             rules=['استعمل الملفات كما هي، ولا تكتب الاسم بخط آخر بدلها.', 'اترك حول الشعار مسافة خالية بعرض لبنة على الأقل.', 'لا تمدّ الشعار ولا تميّله ولا تغيّر ألوانه أو تضع عليه ظلًا.'],
@@ -1018,7 +1018,7 @@ PRESS_TXT = {
             dl_icon='الأيقونة PNG', dl_all='حمّل كل المواد', platforms='المنصات', year='السنة', store='المتجر', soon='قريبًا', short='الوصف القصير', long='الوصف',
             contact_h='للتواصل الإعلامي', contact_p='لطلب مقابلة أو نسخة تجريبية أو مواد إضافية، راسلنا ونرد خلال يومي عمل.', subject='طلب إعلامي'),
  'en': dict(title='Press kit', crumb='Gallery', lede='Everything you need to write about Labina and its works, or to feature them: the logo, icons, full-resolution screenshots, and a ready description of each app. Use them freely in articles, reviews and promotions.',
-            about_h='About Labina', about='Labina is a small Saudi studio making Arabic apps for iPhone, Android and the TV. Its apps run on the user\'s device, with no accounts, ads or tracking. Its works today: Mizan, for managing spending from bank messages; Sana, on the Beautiful Names of Allah; Midmak, for documenting the building of a home; Sakan, a TV screen saver that knows your day; Mihrab, for prayer times on the mosque screen; Hamish, for reading and annotating books; and Satr, a handwriting notebook for foldables (the last three coming soon).',
+            about_h='About Labina', about='Labina is a small Saudi studio making Arabic apps for iPhone, Android and the TV. Its apps run on the user\'s device, with no accounts, ads or tracking. Its works today: Mizan, for managing spending from bank messages; Sana, on the Beautiful Names of Allah; Midmak, for documenting the building of a home; Sakan, a TV screen saver that knows your day; Mihrab, for prayer times on the mosque screen; Hamish, for reading and annotating books; Satr, a handwriting notebook for foldables; and Safoof, a medicine reminder and organiser (Mihrab and Satr coming soon).',
             logo_h='Logo', logo_p='The logo is the word لبنة (Labina, "a brick") built in square Kufic: every cell is a brick, the dots glow in lantern amber, and the vowel marks are slanted bricks still being laid. The mark is the letter lām with the first brick.',
             on_light='On light', on_dark='On dark', icon='Icon', mono='One colour',
             rules=['Use the files as they are; do not set the name in another typeface instead.', 'Leave clear space of at least one brick around the logo.', 'Do not stretch, tilt, recolour or add shadows to the logo.'],

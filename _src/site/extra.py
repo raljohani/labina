@@ -636,7 +636,7 @@ SAFOOF_DELETE_EN = '''<h1>Delete your Safoof account and data</h1>
 # ---------- Safoof: the room (owner's go-ahead, 29 Nov 2026). Texts from ~/Desktop/سفوف/docs/المتجر/, variant B
 # (no care circle in the first release); only what is built today. Privacy page published 30 Nov 2026 at the owner's order (lawyer review still pending).
 APPS_EN['safoof'] = dict(no='8', name='Safoof', tag='Your medicine, on time, for you and those you care for.',
-   meta='Coming soon to iPhone, iPad and Android',
+   meta='For iPhone and iPad; coming soon to Google Play',
    about=['A medicine reminder and organiser, Arabic first with full English. It reminds you to take your medicine on time, is easy for seniors, and keeps your medicines and those of the people you care for in one place. It is a reminder and organising tool, not a medical device: it does not diagnose or set doses, and it does not replace your doctor or pharmacist.'],
    features=['A notification at the set time, then an alarm that rings if the dose is not logged. You decide how important each medicine\'s timing is.',
              'Reminder readiness: a check that tells you if something on your phone may stop reminders, such as battery saving or a muted sound, with a button to fix each one.',
