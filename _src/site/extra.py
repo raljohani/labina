@@ -188,7 +188,7 @@ NATURE_EN = {
 
 # ---------- Sakan: a TV app, shipped as an APK from its releases page (no store) ----------
 SAKAN_DL = '8631399'   # Downloader code (aftv.news/8631399) → labina.app/sakan/apk/, which always points at the current APK
-SAKAN_VER = '3.11.0'   # bump on each release in raljohani/sakan-tv: the APK link and /sakan/apk/ point at this version
+SAKAN_VER = '3.12.0'   # bump on each release in raljohani/sakan-tv: the APK link and /sakan/apk/ point at this version
 SAKAN_REL = 'https://github.com/raljohani/sakan-tv/releases/latest'
 SAKAN_APK = f'https://github.com/raljohani/sakan-tv/releases/download/v{SAKAN_VER}/sakan-{SAKAN_VER}.apk'
 
@@ -322,9 +322,10 @@ APPS_EN['sakan'] = dict(no='4', name='Sakan', tag='The home screen for when nobo
    features=['Scenes for your day: the city panel and prayer times, the day dial, the Hijri and Gregorian calendar, the weather, Ramadan, and the quiet night.',
              'The verse of the day on a Mushaf page, with al-Sa\'di\'s tafsir beneath it, its text and page number; and scenes for the Beautiful Names in Thuluth script, the hadith of the day from the two Sahihs, and the morning and evening adhkar.',
              'A 24-hour ring: each part of the day has its scenes, and the parts move with the prayer times without you setting them.',
+             'New scenes: the night sky with its stars and planets, the afternoon shadow, the market with the stocks you choose, and flight tracking until the plane lands; and the margin note, which explains an unfamiliar word in a scene beside it, like the notes in a book.',
              'The stadium: your team\'s matches and the league table, "On air" when matches overlap, the top scorers and the round-up of each matchday.',
              'A home album, notes and appointments you write from your phone over a link on your home network, with no app and no account.',
-             'A calm alert over any channel before the adhan, a Friday reminder, a warning of severe weather nearby, and a viewing timer with a PIN; all are off until you turn them on.',
+             'A calm alert over any channel before the adhan, in one of six styles you choose, the adhan aloud when the time comes, a Friday reminder, a warning of severe weather nearby, and a viewing timer with a PIN; all are off until you turn them on.',
              'Prayer times by the Umm al-Qura calendar, calculated on the device itself. No ads, no accounts, no tracking.'],
    caps=['The city panel', 'The day dial', 'The calendar', 'The weather', 'Ramadan', 'The verse of the day'])
 APPS_EN['mihrab'] = dict(no='5', name='Mihrab', tag='Prayer times and iqama on the mosque screen, read from the back row.',
