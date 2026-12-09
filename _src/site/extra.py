@@ -188,7 +188,7 @@ NATURE_EN = {
 
 # ---------- Sakan: a TV app, shipped as an APK from its releases page (no store) ----------
 SAKAN_DL = '8631399'   # Downloader code (aftv.news/8631399) → labina.app/sakan/apk/, which always points at the current APK
-SAKAN_VER = '3.19.1'   # bump on each release in raljohani/sakan-tv: the APK link and /sakan/apk/ point at this version
+SAKAN_VER = '3.20.0'   # bump on each release in raljohani/sakan-tv: the APK link and /sakan/apk/ point at this version
 SAKAN_REL = 'https://github.com/raljohani/sakan-tv/releases/latest'
 SAKAN_APK = f'https://github.com/raljohani/sakan-tv/releases/download/v{SAKAN_VER}/sakan-{SAKAN_VER}.apk'
 
