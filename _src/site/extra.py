@@ -233,7 +233,7 @@ SAKAN_SUPPORT = '''<h1>الدعم</h1>
 
 SAKAN_PRIVACY = '''<h1>سياسة الخصوصية</h1>
 <p class="date">آخر تحديث: ٩ ديسمبر ٢٠٢٦</p>
-<p>سَكَن شاشات انتظار للتلفاز والحاسوب، صُنع ليعمل على جهازك. لا حسابات فيه ولا إعلانات ولا تتبّع، ولا يصل إلى خادمنا منه إلا تقارير الأعطال الفنية المشروحة أدناه، بلا بيانات شخصية.</p>
+<p>سَكَن شاشات انتظار للتلفاز والحاسوب، صُنع ليعمل على جهازك. لا حسابات فيه ولا إعلانات ولا تتبّع. وما يصل منه إلى خادمنا: تقارير الأعطال الفنية المشروحة أدناه بلا بيانات شخصية، وما تمرّره أنت عبر «سَكَن عن بعد» إن ربطت جوالك به.</p>
 <h2>ما يُحفظ وأين</h2>
 <p>إعداداتك ومواعيدك وملصقاتك وصور الألبوم تُحفظ على التلفاز (أو الحاسوب) نفسه فقط، ولا تُرفع إلى أي خدمة سحابية، وتُحذف بحذف التطبيق. والنسخة الاحتياطية ملف تحفظه أنت على جوالك.</p>
 <h2>متى يتصل بالإنترنت</h2>
@@ -288,7 +288,7 @@ SAKAN_PRIVACY = '''<h1>سياسة الخصوصية</h1>
 
 SAKAN_PRIVACY_EN = '''<h1>Privacy Policy</h1>
 <p class="date">Last updated: December 9, 2026</p>
-<p>Sakan is a set of ambient screens for the TV and PC, made to work on your device. It has no accounts, no ads and no tracking, and the only thing it sends to our server is the technical crash reports described below, with no personal data.</p>
+<p>Sakan is a set of ambient screens for the TV and PC, made to work on your device. It has no accounts, no ads and no tracking. What reaches our server is the technical crash reports described below, with no personal data, and whatever you pass through Sakan Remote if you pair your phone with it.</p>
 <h2>What is stored, and where</h2>
 <p>Your settings, appointments, notes and album photos are stored on the TV (or PC) itself only, are never uploaded to any cloud service, and are deleted when you remove the app. A backup is a file you keep on your own phone.</p>
 <h2>When it goes online</h2>
