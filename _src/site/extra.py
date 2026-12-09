@@ -192,10 +192,10 @@ SAKAN_VER = '3.20.0'   # bump on each release in raljohani/sakan-tv: the APK lin
 SAKAN_REL = 'https://github.com/raljohani/sakan-tv/releases/latest'
 SAKAN_APK = f'https://github.com/raljohani/sakan-tv/releases/download/v{SAKAN_VER}/sakan-{SAKAN_VER}.apk'
 
-PRIV['ar']['sakan'] = [('البيانات المجموعة', 'لا شيء'), ('الحساب', 'لا يوجد'), ('الإعلانات والتتبّع', 'لا يوجد'), ('أين تُحفظ', 'على التلفاز أو الحاسوب فقط')]
-PRIV['en']['sakan'] = [('Data collected', 'None'), ('Account', 'None'), ('Ads & tracking', 'None'), ('Stored', 'On your TV or PC only')]
-PRIV_NOTE['ar']['sakan'] = 'يعمل دون إنترنت، ويتصل في ثلاثة مواضع فقط دون أن يرسل شيئًا عنك: Open-Meteo للطقس، وESPN للمباريات، وصفحة إصداراته على GitHub للتحديث.'
-PRIV_NOTE['en']['sakan'] = 'It works offline, and connects in three places only, sending nothing about you: Open-Meteo for weather, ESPN for matches, and its GitHub releases page for updates.'
+PRIV['ar']['sakan'] = [('البيانات المجموعة', 'تقارير أعطال فنية بلا بيانات شخصية، ويمكن إيقافها'), ('الحساب', 'لا يوجد'), ('الإعلانات والتتبّع', 'لا يوجد'), ('أين تُحفظ', 'على التلفاز أو الحاسوب فقط')]
+PRIV['en']['sakan'] = [('Data collected', 'Technical crash reports with no personal data, which you can turn off'), ('Account', 'None'), ('Ads & tracking', 'None'), ('Stored', 'On your TV or PC only')]
+PRIV_NOTE['ar']['sakan'] = 'يعمل دون إنترنت، ويتصل دون أن يرسل شيئًا عنك بـOpen-Meteo للطقس، وESPN للمباريات، وصفحة إصداراته على GitHub للتحديث. وإن تعطّل أرسل إلى خادم سَكَن تقريرًا فنيًا بلا بيانات شخصية، ويمكنك إيقافه.'
+PRIV_NOTE['en']['sakan'] = 'It works offline, and connects without sending anything about you to Open-Meteo for weather, ESPN for matches, and its GitHub releases page for updates. If it fails, it sends Sakan\'s server a technical report with no personal data, which you can turn off.'
 
 INSTALL = {
  'ar': dict(h='التحميل والتثبيت',
@@ -232,12 +232,12 @@ SAKAN_SUPPORT = '''<h1>الدعم</h1>
 <details><summary>كيف أحذف سَكَن وبياناته؟</summary><p>إعدادات التلفاز ← التطبيقات ← سَكَن ← إلغاء التثبيت. إعداداتك ومواعيدك وصورك محفوظة في التلفاز وحده، فتُحذف معه.</p></details>'''
 
 SAKAN_PRIVACY = '''<h1>سياسة الخصوصية</h1>
-<p class="date">آخر تحديث: ٢٦ أكتوبر ٢٠٢٦</p>
-<p>سَكَن شاشات انتظار للتلفاز والحاسوب، صُنع ليعمل على جهازك. لا حسابات فيه ولا إعلانات ولا تتبّع، ولا نملك خادمًا يستقبل بياناتك.</p>
+<p class="date">آخر تحديث: ٩ ديسمبر ٢٠٢٦</p>
+<p>سَكَن شاشات انتظار للتلفاز والحاسوب، صُنع ليعمل على جهازك. لا حسابات فيه ولا إعلانات ولا تتبّع، ولا يصل إلى خادمنا منه إلا تقارير الأعطال الفنية المشروحة أدناه، بلا بيانات شخصية.</p>
 <h2>ما يُحفظ وأين</h2>
 <p>إعداداتك ومواعيدك وملصقاتك وصور الألبوم تُحفظ على التلفاز (أو الحاسوب) نفسه فقط، ولا تُرفع إلى أي خدمة سحابية، وتُحذف بحذف التطبيق. والنسخة الاحتياطية ملف تحفظه أنت على جوالك.</p>
 <h2>متى يتصل بالإنترنت</h2>
-<p>يعمل سَكَن كاملًا دون إنترنت، ويتصل في ثلاثة مواضع فقط، ولا يرسل فيها شيئًا عنك:</p>
+<p>يعمل سَكَن كاملًا دون إنترنت، ويتصل في هذه المواضع دون أن يرسل شيئًا عنك:</p>
 <ul>
 <li><b>الطقس:</b> يطلب مشهد الطقس توقعات مدينتك من Open-Meteo بإحداثيات المدينة التي اخترتها، مرة كل ساعة افتراضًا، دون مفتاح ولا ملفات تعريف. وآخر قراءة تُحفظ على الجهاز.</li>
 <li><b>الملعب:</b> يجلب جدول المباريات وشعارات الأندية من ESPN حين يُعرض.</li>
@@ -246,6 +246,32 @@ SAKAN_PRIVACY = '''<h1>سياسة الخصوصية</h1>
 <p>هذه الطلبات تصل إلى تلك الجهات كأي تصفح عادي للإنترنت، وتخضع لسياساتها.</p>
 <h2>رابط الجوال</h2>
 <p>حين تشغّله، يفتح سَكَن خادمًا صغيرًا على شبكة البيت وحدها، برمز عشوائي يتغيّر كل تشغيل، ويُقفل بعد نصف ساعة دون استخدام. ما ترسله من جوالك (مواعيد وصور وملاحظات) يذهب إلى التلفاز مباشرة لا عبر الإنترنت، والصور تُصغَّر على جوالك قبل إرسالها.</p>
+<h2>تقارير الأعطال</h2>
+<p>إن تعطّل سَكَن على تلفازك أرسل إلى فريقه تقريرًا فنيًا قصيرًا بلا بيانات شخصية، لنصلح الخلل سريعًا. ويمكنك إيقاف ذلك متى شئت.</p>
+<p><b>ما يُرسل:</b> تسعة أشياء فنية فقط:</p>
+<ol>
+<li>نوع الخلل.</li>
+<li>رسالته، بعد أن تُمسح منها الأرقام الطويلة والعناوين والروابط وكل نص عربي.</li>
+<li>مكانه في البرنامج.</li>
+<li>نسخة سَكَن.</li>
+<li>نسخة أندرويد.</li>
+<li>نسخة المتصفح.</li>
+<li>طراز التلفاز.</li>
+<li>حجم ذاكرته.</li>
+<li>أسماء آخر عشر شاشات فتحتها في سَكَن، بأسمائها الداخلية مثل «الآن» و«الإعدادات».</li>
+</ol>
+<p>ومع التقرير:</p>
+<ul>
+<li><b>رقم عشوائي للجهاز</b> يتجدد كل ٣٠ يومًا، ولا صلة له برقم ربط الجوال ولا بأي رقم من النظام.</li>
+<li><b>رقم بلاغ قصير</b> من ٤ أحرف، تراه على الشاشة إن حدث خلل.</li>
+<li><b>بصمة الخلل:</b> رمز يجمع الأعطال المتشابهة في خلل واحد.</li>
+<li><b>عدد مرات تكراره.</b></li>
+</ul>
+<p><b>ما لا يُرسل أبدًا:</b> الأسماء وأسماء الأبواب والأبناء، والملاحظات والمواعيد والصور، والمدينة والموقع، وشبكة Wi-Fi وعنوان IP، وقائمة التطبيقات، ورمز الوالدين ورمز التحقق ومفاتيح الربط، وأي نص تكتبه.</p>
+<p><b>متى وإلى أين:</b> في وقت هادئ، مع شاشة التوقف أو بعد إطفاء الشاشة لا أثناء مشاهدتك، إلى خادم سَكَن وحده، فلا طرف ثالث ولا مكتبة تحليلات. ولا يُرسل شيء قبل أن نخبرك في آخر خطوة من الترحيب، أو في «الآن» مرة واحدة إن حدّثت من نسخة قديمة.</p>
+<p><b>تحكّمك:</b> من «الإعدادات ← تقارير الأعطال» توقفه، فلا يُرسل شيء ويُحذف ما تجمّع ولم يُرسل. و«اعرض ما سيُرسل» يعرض آخر تقرير حرفًا بحرف كما يصلنا، ويمكنك حذفه قبل أن يُرسل. و«آخر التقارير» تعرض تاريخ كل تقرير ورقم بلاغه.</p>
+<p><b>الحفظ والحذف:</b> تُحذف التقارير بعد ٩٠ يومًا، ولا يبقى بعدها إلا عدد مجمّع (كم خللًا في كل نسخة) لا يدل على تلفاز بعينه. ولحذفها قبل ذلك أرسل رقم البلاغ إلى <a href="mailto:support@labina.app">support@labina.app</a>، فنحذف كل تقارير ذلك التلفاز، ونرد عليك خلال يومين.</p>
+<p><b>الإصلاح الذاتي:</b> إن تعطّل سَكَن مرارًا فتح «الوضع الآمن» مرة واحدة. لا يمسح شيئًا ولا يغيّر إعداداتك، ويعود كل شيء في الفتح التالي، وقفل الوالدين والأذان والتنبيهات تبقى تعمل كما هي.</p>
 <h2>الأذونات على التلفاز</h2>
 <ul>
 <li><b>الظهور فوق التطبيقات:</b> للتنبيه قبل الأذان ومؤقت المشاهدة، وكلاهما متوقف حتى تفعّله.</li>
@@ -255,18 +281,18 @@ SAKAN_PRIVACY = '''<h1>سياسة الخصوصية</h1>
 <h2>مؤقت المشاهدة</h2>
 <p>الرقم السري لا يُحفظ نفسه، بل بصمته المملّحة على الجهاز.</p>
 <h2>الأطفال</h2>
-<p>لا نجمع بيانات من أي مستخدم، صغيرًا كان أو كبيرًا.</p>
+<p>لا نجمع بيانات شخصية من أي مستخدم، صغيرًا كان أو كبيرًا.</p>
 <h2>التغييرات</h2>
 <p>إن تغيّرت هذه السياسة، حدّثنا تاريخها أعلاه قبل نشر أي إصدار يتأثر بها.</p>
 <h2>التواصل</h2>'''
 
 SAKAN_PRIVACY_EN = '''<h1>Privacy Policy</h1>
-<p class="date">Last updated: October 26, 2026</p>
-<p>Sakan is a set of ambient screens for the TV and PC, made to work on your device. It has no accounts, no ads and no tracking, and we have no server that receives your data.</p>
+<p class="date">Last updated: December 9, 2026</p>
+<p>Sakan is a set of ambient screens for the TV and PC, made to work on your device. It has no accounts, no ads and no tracking, and the only thing it sends to our server is the technical crash reports described below, with no personal data.</p>
 <h2>What is stored, and where</h2>
 <p>Your settings, appointments, notes and album photos are stored on the TV (or PC) itself only, are never uploaded to any cloud service, and are deleted when you remove the app. A backup is a file you keep on your own phone.</p>
 <h2>When it goes online</h2>
-<p>Sakan works fully offline, and connects in three places only, sending nothing about you:</p>
+<p>Sakan works fully offline, and connects in these places without sending anything about you:</p>
 <ul>
 <li><b>Weather:</b> the weather scene requests your city's forecast from Open-Meteo using the coordinates of the city you chose, once an hour by default, with no key and no cookies. The last reading is kept on the device.</li>
 <li><b>Matches:</b> the stadium scene fetches fixtures and club crests from ESPN when it is shown.</li>
@@ -275,6 +301,32 @@ SAKAN_PRIVACY_EN = '''<h1>Privacy Policy</h1>
 <p>These requests reach those services like any ordinary web browsing, under their own policies.</p>
 <h2>Phone link</h2>
 <p>When you turn it on, Sakan opens a small server on your home network only, with a random code that changes each time and that closes after thirty minutes without use. What you send from your phone (appointments, photos, notes) goes straight to the TV, not over the internet, and photos are resized on your phone before sending.</p>
+<h2>Crash reports</h2>
+<p>If Sakan fails on your TV, it sends its team a short technical report with no personal data, so we can fix the problem quickly. You can turn this off at any time.</p>
+<p><b>What is sent:</b> nine technical items only:</p>
+<ol>
+<li>The type of error.</li>
+<li>Its message, after long numbers, addresses, links and all Arabic text are removed from it.</li>
+<li>Where in the app it happened.</li>
+<li>The Sakan version.</li>
+<li>The Android version.</li>
+<li>The browser (WebView) version.</li>
+<li>The TV model.</li>
+<li>Its memory size.</li>
+<li>The names of the last ten screens you opened in Sakan, by their internal names such as "Now" and "Settings".</li>
+</ol>
+<p>Along with the report:</p>
+<ul>
+<li><b>A random device number</b> that renews every 30 days, unrelated to the phone pairing number or to any system identifier.</li>
+<li><b>A short report number</b> of 4 characters, shown on screen if an error occurs.</li>
+<li><b>An error fingerprint:</b> a code that groups similar failures into one.</li>
+<li><b>How many times it occurred.</b></li>
+</ul>
+<p><b>Never sent:</b> names, including door and children's names; notes, appointments and photos; your city and location; your Wi-Fi network and IP address; the list of apps; the parental PIN, verification codes and pairing keys; or anything you type.</p>
+<p><b>When and where:</b> at a quiet moment, with the screen saver or after the screen turns off, never while you are watching; to Sakan's own server only, with no third party and no analytics library. Nothing is sent before we tell you, on the last step of the welcome, or once on the "Now" screen if you updated from an older version.</p>
+<p><b>Your control:</b> turn it off from Settings → Crash reports; then nothing is sent, and anything collected but not yet sent is deleted. "Show what will be sent" displays the latest report exactly as it reaches us, and you can delete it before it is sent. "Latest reports" lists each report's date and number.</p>
+<p><b>Retention and deletion:</b> reports are deleted after 90 days, leaving only an aggregate count (how many errors per version) that identifies no TV. To delete them sooner, send the report number to <a href="mailto:support@labina.app">support@labina.app</a>; we delete all reports from that TV and reply within two days.</p>
+<p><b>Self-repair:</b> if Sakan fails repeatedly, it opens a "safe mode" once. It erases nothing and changes none of your settings, everything returns on the next launch, and the parental lock, the adhan and alerts keep working as usual.</p>
 <h2>Permissions on the TV</h2>
 <ul>
 <li><b>Display over other apps:</b> for the prayer alert and the viewing timer, both off until you turn them on.</li>
@@ -282,7 +334,7 @@ SAKAN_PRIVACY_EN = '''<h1>Privacy Policy</h1>
 <li><b>Start at boot and install packages:</b> to restore alerts after the TV starts, and to install Sakan's own updates.</li>
 </ul>
 <h2>Viewing timer</h2><p>The PIN itself is never stored, only its salted hash on the device.</p>
-<h2>Children</h2><p>We collect no data from any user, young or old.</p>
+<h2>Children</h2><p>We collect no personal data from any user, young or old.</p>
 <h2>Changes</h2><p>If this policy changes, we update its date above before releasing any version affected by it.</p>'''
 
 SAKAN_TERMS = '''<h1>شروط الاستخدام</h1>
