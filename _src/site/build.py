@@ -174,6 +174,19 @@ APPS = {
    shots=[('safoof-01-today','شاشة اليوم'),('safoof-05-senior-mode','وضع كبار السن'),('safoof-02-medicines','قائمة الأدوية'),
           ('safoof-06-family','العائلة'),('safoof-08-doctor-report','تقرير للطبيب')],
    phone=True, docs=['support','privacy','terms','delete'], subs=False),
+ 'rpmo': dict(
+   no='٩', name='R.PMO', latin='R.PMO', year='٢٠٢٦',
+   tag='مشاريعك ومهامك في مكتب واحد، على جهازك.',
+   meta='قريبًا لآيفون وآيباد وماك', play=False,
+   store=None,
+   about=['برنامج لإدارة المشاريع والمهام على آيفون وآيباد وماك. يجمع مشاريعك في مخطط زمني ولوحة بطاقات، ومتابعاتك واجتماعاتك في مركز واحد، ويريك حِمل كل شخص، ويُخرج لك ملخصًا تنفيذيًا وتقارير جاهزة. ويعمل كله على جهازك، بلا حساب ولا خادم ولا تحليلات.'],
+   features=['مخطط زمني (Gantt) ولوحة بطاقات لمشاريعك ومهامها.',
+             'مركز متابعة يجمع المتابعات والاجتماعات في مكان واحد.',
+             'لوحة الأشخاص تريك حِمل العمل على كل واحد.',
+             'ملخص تنفيذي، وتقارير PDF وExcel.',
+             'يعمل على جهازك دون إنترنت، بلا حساب ولا خادم ولا تحليلات، ويُقفل ببصمة الوجه (Face ID).',
+             'مجاني، ومزاياه المدفوعة باشتراك شهري أو سنوي، أو بشراء لمرة واحدة، عبر Apple.'],
+   shots=[], phone=True, docs=['support','privacy','terms'], subs=True),
 }
 DOCNAMES ={'support': ('الدعم', 'تواصل معنا وأسئلة شائعة'),
             'privacy': ('سياسة الخصوصية', 'ما يجمعه التطبيق، ولا يجمعه'),
@@ -182,7 +195,7 @@ DOCNAMES ={'support': ('الدعم', 'تواصل معنا وأسئلة شائع�
             'delete': ('حذف الحساب', 'حذف بياناتك وحسابك')}
 DOCNAMES_SUB = {'sakan': {'terms': 'الترخيص والتحميل'}, 'hamish': {'terms': 'الترخيص والاستخدام'},
                 'satr': {'terms': 'الترخيص والاستخدام'}, 'mihrab': {'terms': 'الترخيص والتحميل'},
-                'safoof': {'terms': 'الترخيص والاستخدام'}}
+                'safoof': {'terms': 'الترخيص والاستخدام'}, 'rpmo': {'terms': 'الترخيص والاشتراكات'}}
 def docsub(k, d, en=False):
     return (DOCNAMES_EN_SUB if en else DOCNAMES_SUB).get(k, {}).get(d) or (DOCNAMES_EN if en else DOCNAMES)[d][1]
 
@@ -403,7 +416,7 @@ def home():
 <section class="gallery dark" aria-labelledby="hall-h">
   <div class="wrap">
     <h1 id="hall-h">كل تطبيق قطعة، وهذا معرضها.</h1>
-    <p class="lede">لبنة استوديو صغير يصنع تطبيقات عربية لآيفون وأندرويد والتلفاز. ثمانية أعمال معروضة اليوم، والجدار يتّسع لما بعدها.</p>
+    <p class="lede">لبنة استوديو صغير يصنع تطبيقات عربية لآيفون وأندرويد والتلفاز. تسعة أعمال معروضة اليوم، والجدار يتّسع لما بعدها.</p>
     <div class="hall">{works}
     </div>
     <div class="bricks" aria-label="التنقل بين الأعمال">{''.join(f'<button type="button" data-i="{i}" aria-label="العمل {a["no"]}: {a["name"]}"></button>' for i, a in enumerate(APPS.values()))}<span class="ghost-brick" aria-hidden="true"></span></div>
@@ -419,7 +432,7 @@ def home():
 
 <section class="section" aria-labelledby="ways-h"><div class="wrap">
   <h2 id="ways-h">ما يجمع هذه الأعمال</h2>
-  <p class="sub">ثمانية تطبيقات مختلفة، وطريقة صنع واحدة.</p>
+  <p class="sub">تسعة تطبيقات مختلفة، وطريقة صنع واحدة.</p>
   <ul class="principles">
     <li><b>بياناتك على جهازك</b><span>ما تسجّله يُحفظ ويُعالج على جهازك، وما نملك خادمًا يستقبله.</span></li>
     <li><b>بلا حسابات ولا إعلانات</b><span>تفتح التطبيق وتبدأ، ولا نبيع انتباهك لأحد.</span></li>
@@ -454,7 +467,7 @@ works.forEach(function(w){{io.observe(w)}});
 dots.forEach(function(d,i){{d.addEventListener('click',function(){{works[i].scrollIntoView({{behavior:rm?'auto':'smooth',inline:'center',block:'nearest'}})}})}});
 }})();
 </script>'''
-    write('index.html', shell('', 'لبنة | معرض تطبيقات عربية', 'معرض أعمال لبنة: ميزان وسنا ومدماك وسَكَن ومِحراب وهامِش وسطر وسفوف، تطبيقات عربية لآيفون وأندرويد والتلفاز، مع صفحات الدعم والخصوصية وشروط الاستخدام.', body, here='', dark_top=True))
+    write('index.html', shell('', 'لبنة | معرض تطبيقات عربية', 'معرض أعمال لبنة: ميزان وسنا ومدماك وسَكَن ومِحراب وهامِش وسطر وسفوف وR.PMO، تطبيقات عربية لآيفون وأندرويد والتلفاز، مع صفحات الدعم والخصوصية وشروط الاستخدام.', body, here='', dark_top=True))
 
 def fold_block(k, lang, rel, plats=None):
     """a room's foldables section: what the work does on a folding phone, and its screens there"""
@@ -648,17 +661,41 @@ def md_policy(k, lang):
     return md(ar, 'سياسة الخصوصية') if lang == 'ar' else md(en, 'Privacy Policy')
 
 def new_terms(k, lang):
-    """terms for hamish, satr and mihrab: none has a store EULA of its own yet, so each gets these."""
+    """terms for hamish, satr, mihrab, safoof and rpmo: none has a store EULA of its own yet, so each gets these.
+    rpmo is Apple-only and sells subscriptions, so it gets Apple's licence alone and a subscriptions section."""
     a = APPS[k]; ar = lang == 'ar'
     name = a['name'] if ar else APPS_EN[k]['name']
     if k == 'mihrab':
         lic = ('<p>مِحراب يُرخَّص لك لتشغيله على شاشات مسجدك أو بيتك أو جهتك، ويُقدَّم كما هو دون ضمان. لا تبعه، ولا تُعِد توزيعه معدّلًا. ونزّله من labina.app أو من رابطه الرسمي في قاعته فقط.</p>'
                if ar else '<p>Mihrab is licensed to you to run on the screens of your mosque, home or organisation, and is provided as is, without warranty. Do not sell it or redistribute modified copies. Download it only from labina.app or the official link in its room.</p>')
+    elif k == 'rpmo':
+        lic = (f'<p>يخضع استخدام التطبيق لـ<a href="{EULA}">اتفاقية ترخيص المستخدم النهائي القياسية من Apple</a> (Standard EULA)، وتُكمّلها هذه الصفحة. وعند أي تعارض تُقدَّم اتفاقية Apple.</p>'
+               if ar else f'<p>Use of the app is governed by Apple\'s <a href="{EULA}">Standard End User License Agreement</a> (EULA), supplemented by this page. If they conflict, Apple\'s agreement prevails.</p>')
     else:
         lic = ('<p>إن نزّلت التطبيق من App Store فاستخدامه يخضع أيضًا لـ<a href="' + EULA + '">اتفاقية ترخيص المستخدم النهائي القياسية من Apple</a>، وإن نزّلته من Google Play فيخضع أيضًا لشروط Google Play. وهذه الصفحة تُكمّلهما، وعند التعارض تُقدَّم اتفاقية المتجر.</p>'
                if ar else '<p>If you downloaded the app from the App Store, its use is also governed by Apple\'s <a href="' + EULA + '">Standard End User License Agreement</a>; if from Google Play, by the Google Play Terms of Service. This page supplements them, and the store\'s agreement prevails if they conflict.</p>')
     has_pol = 'privacy' in a['docs']
-    date = ('٢٩ نوفمبر ٢٠٢٦', '29 November 2026') if k == 'safoof' else NEW_DOCS_DATE
+    date = {'safoof': ('٢٩ نوفمبر ٢٠٢٦', '29 November 2026'), 'rpmo': ('١٢ ديسمبر ٢٠٢٦', '12 December 2026')}.get(k, NEW_DOCS_DATE)
+    subs_ar = subs_en = ''
+    if a['subs']:
+        subs_ar = f'''<h2>الاشتراكات والمشتريات</h2>
+<ul>
+<li>التطبيق مجاني للتنزيل، ومزاياه المدفوعة متاحة باشتراك شهري أو سنوي متجدد، أو بشراء لمرة واحدة، داخل التطبيق.</li>
+<li>يتم الدفع من حسابك في Apple عند تأكيد الشراء، وتُعرض لك المدة والسعر قبل التأكيد.</li>
+<li>الاشتراك يتجدد تلقائيًا ما لم تُلغه قبل نهاية الفترة الحالية بأربع وعشرين ساعة على الأقل، ويُخصم التجديد خلال الأربع والعشرين ساعة السابقة لنهايتها.</li>
+<li>تدير اشتراكك وتلغيه من إعدادات حسابك في App Store: إعدادات الآيفون ← اسمك ← الاشتراكات.</li>
+<li>إذا وُجدت تجربة مجانية، فأي جزء غير مستخدم منها يسقط عند الاشتراك.</li>
+<li>الاسترجاع تديره Apple وفق سياساتها، ويُطلب من <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+</ul>'''
+        subs_en = """<h2>Subscriptions and purchases</h2><ul>
+<li>The app is free to download, and its paid features are available through a monthly or yearly auto-renewable subscription, or a one-time in-app purchase.</li>
+<li>Payment is charged to your Apple Account when you confirm the purchase; the period and price are shown before you confirm.</li>
+<li>A subscription renews automatically unless cancelled at least 24 hours before the end of the current period, and the renewal is charged within the 24 hours before it ends.</li>
+<li>Manage or cancel it in your App Store account settings: iPhone Settings → your name → Subscriptions.</li>
+<li>If a free trial is offered, any unused portion is forfeited when you subscribe.</li>
+<li>Refunds are handled by Apple under its policies, at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li></ul>"""
+    use_ar = 'لا تستخدم التطبيق في ما يخالف الأنظمة، ولا تحاول تعطيله' + (' أو الالتفاف على مشترياته.' if a['subs'] else '.')
+    use_en = 'Do not use the app against the law, or try to disrupt it' + (' or get around its purchases.' if a['subs'] else '.')
     data_ar = ('<p>بياناتك ملكك. التفاصيل في <a href="../privacy/">سياسة الخصوصية</a>.</p>' if has_pol else
                '<p>بياناتك ملكك، ومحفوظة على هاتفك. وسياسة الخصوصية الكاملة تُنشر قبل الإطلاق، وطريقة حذف بياناتك وحسابك في <a href="../delete/">صفحة الحذف</a>.</p>')
     data_en = ('<p>Your data is yours. See the <a href="../privacy/">Privacy Policy</a>.</p>' if has_pol else
@@ -669,12 +706,12 @@ def new_terms(k, lang):
 <p>باستخدامك «{name}» توافق على هذه الشروط.</p>
 <h2>الترخيص</h2>
 {lic}
-<h2>طبيعة التطبيق</h2>
+{subs_ar}<h2>طبيعة التطبيق</h2>
 <p>{NATURE_AR[k]}</p>
 <h2>بياناتك</h2>
 {data_ar}
 <h2>الاستخدام المقبول</h2>
-<p>لا تستخدم التطبيق في ما يخالف الأنظمة، ولا تحاول تعطيله.</p>
+<p>{use_ar}</p>
 <h2>التغييرات</h2>
 <p>قد نحدّث هذه الشروط، ونغيّر تاريخ السريان أعلاه عند ذلك.</p>
 <h2>التواصل</h2>
@@ -683,9 +720,9 @@ def new_terms(k, lang):
 <p class="date">Effective: {date[1]}</p>
 <p>By using {name} you agree to these terms.</p>
 <h2>License</h2>{lic}
-<h2>What the app is</h2><p>{NATURE_EN[k]}</p>
+{subs_en}<h2>What the app is</h2><p>{NATURE_EN[k]}</p>
 <h2>Your data</h2>{data_en}
-<h2>Acceptable use</h2><p>Do not use the app against the law, or try to disrupt it.</p>
+<h2>Acceptable use</h2><p>{use_en}</p>
 <h2>Changes</h2><p>We may update these terms, and will change the effective date above when we do.</p>
 <h2>Contact</h2>{en_contact(name + ' terms', 'Questions about these terms')}"""
 
@@ -745,7 +782,7 @@ def documents():
     docpage('sakan', 'privacy', SAKAN_PRIVACY + contact_box('خصوصية سكن', 'لأي سؤال عن الخصوصية'), 'سياسة الخصوصية لسَكَن.')
 
     # hamish, satr: their own policies, verbatim; mihrab: written from its code. Support and terms written here.
-    for k in ('hamish', 'satr', 'mihrab', 'safoof'):
+    for k in ('hamish', 'satr', 'mihrab', 'safoof', 'rpmo'):
         intro, faq = SUPPORT_AR[k]
         docpage(k, 'support', f'<h1>الدعم</h1><p>{intro}</p>{contact_box("دعم " + APPS[k]["name"])}<h2>أسئلة شائعة</h2>'
                 + ''.join(f'<details><summary>{q}</summary><p>{ans}</p></details>' for q, ans in faq), f'الدعم والأسئلة الشائعة لـ{APPS[k]["name"]}.')
@@ -756,7 +793,7 @@ def documents():
 
     for k in APPS:
         if 'terms' not in APPS[k]['docs']: continue
-        if k in ('hamish', 'satr', 'mihrab', 'safoof'): docpage(k, 'terms', new_terms(k, 'ar'), f'شروط استخدام {APPS[k]["name"]}.')
+        if k in ('hamish', 'satr', 'mihrab', 'safoof', 'rpmo'): docpage(k, 'terms', new_terms(k, 'ar'), f'شروط استخدام {APPS[k]["name"]}.')
         else: terms(k)
 
 # ---------------- docs centre ----------------
@@ -886,7 +923,7 @@ works.forEach(function(w){{io.observe(w)}});
 dots.forEach(function(d,i){{d.addEventListener('click',function(){{works[i].scrollIntoView({{behavior:rm?'auto':'smooth',inline:'center',block:'nearest'}})}})}});
 }})();
 </script>"""
-    write('en/index.html', shell(rel, 'Labina | A gallery of Arabic apps', 'The works of Labina: Mizan, Sana, Midmak, Sakan, Mihrab, Hamish, Satr and Safoof, Arabic apps for iPhone, Android and the TV, with support, privacy and terms pages.', body, here='', dark_top=True, path='en/', lang='en'))
+    write('en/index.html', shell(rel, 'Labina | A gallery of Arabic apps', 'The works of Labina: Mizan, Sana, Midmak, Sakan, Mihrab, Hamish, Satr, Safoof and R.PMO, Arabic apps for iPhone, Android and the TV, with support, privacy and terms pages.', body, here='', dark_top=True, path='en/', lang='en'))
 
 def en_exhibit(k):
     a, e = APPS[k], APPS_EN[k]; rel = '../../'
@@ -975,7 +1012,7 @@ def en_documents():
         intro, faq = SUPPORT_EN[k]
         en_docpage(k, 'support', f'<h1>Support</h1><p>{intro}</p>{en_contact(APPS_EN[k]["name"] + " support")}<h2>FAQ</h2>'
                    + ''.join(f'<details><summary>{q}</summary><p>{ans}</p></details>' for q, ans in faq), f'Support and FAQs for {APPS_EN[k]["name"]}.')
-        if k in ('hamish', 'satr', 'mihrab', 'safoof'):
+        if k in ('hamish', 'satr', 'mihrab', 'safoof', 'rpmo'):
             en_docpage(k, 'terms', new_terms(k, 'en'), f'Terms of use for {APPS_EN[k]["name"]}.')
             if 'privacy' not in APPS[k]['docs']: continue
             en_docpage(k, 'privacy', md_policy(k, 'en') if k != 'mihrab'
@@ -1023,21 +1060,21 @@ if(navigator.clipboard){{navigator.clipboard.writeText(t).then(done,function(){{
 # ================= press kit =================
 PRESS_TXT = {
  'ar': dict(title='الملف الصحفي', crumb='المعرض', lede='كل ما تحتاجه للكتابة عن لبنة وأعمالها أو الإعلان عنها: الشعار، والأيقونات، واللقطات بدقتها الكاملة، ووصف جاهز لكل تطبيق. استعملها بحرية في المقالات والمراجعات والإعلانات.',
-            about_h='عن لبنة', about='لبنة استوديو سعودي صغير يصنع تطبيقات عربية لآيفون وأندرويد والتلفاز. تعمل تطبيقاته على جهاز المستخدم، بلا حسابات ولا إعلانات ولا تتبّع، وأعماله اليوم: ميزان لإدارة المصاريف من رسائل البنك، وسنا لأسماء الله الحسنى، ومدماك لتوثيق بناء البيت، وسَكَن شاشة توقف للتلفاز تعرف يومك، ومِحراب لمواقيت الصلاة على شاشة المسجد، وهامِش لقراءة الكتب والتعليق عليها، وسطر دفتر كتابة للأجهزة القابلة للطي، وسفوف لتذكير الدواء وإدارته (مِحراب وسطر قريبًا).',
+            about_h='عن لبنة', about='لبنة استوديو سعودي صغير يصنع تطبيقات عربية لآيفون وأندرويد والتلفاز. تعمل تطبيقاته على جهاز المستخدم، بلا حسابات ولا إعلانات ولا تتبّع، وأعماله اليوم: ميزان لإدارة المصاريف من رسائل البنك، وسنا لأسماء الله الحسنى، ومدماك لتوثيق بناء البيت، وسَكَن شاشة توقف للتلفاز تعرف يومك، ومِحراب لمواقيت الصلاة على شاشة المسجد، وهامِش لقراءة الكتب والتعليق عليها، وسطر دفتر كتابة للأجهزة القابلة للطي، وسفوف لتذكير الدواء وإدارته، وR.PMO لإدارة المشاريع والمهام (مِحراب وسطر وR.PMO قريبًا).',
             logo_h='الشعار', logo_p='الشعار كلمة «لبنة» مبنية بالخط الكوفي المربّع، كل خلية فيها لبنة، ونقاطها بلون القنديل، وحركاتها لبنات مائلة لم تستقرّ بعد في الجدار. والعلامة المختصرة حرف اللام واللبنة الأولى.',
             on_light='على الفاتح', on_dark='على الداكن', icon='الأيقونة', mono='أحادي اللون',
             rules=['استعمل الملفات كما هي، ولا تكتب الاسم بخط آخر بدلها.', 'اترك حول الشعار مسافة خالية بعرض لبنة على الأقل.', 'لا تمدّ الشعار ولا تميّله ولا تغيّر ألوانه أو تضع عليه ظلًا.'],
             colors_h='الألوان', cn=('ليل', 'جصّ', 'قنديل'),
-            all_logo='حمّل الشعار كاملًا', copy='نسخ', copied='نُسخ', shots='اللقطات', soon_shots='تُنشر لقطات مدماك يوم الإطلاق، وأيقونته متاحة الآن.',
+            all_logo='حمّل الشعار كاملًا', copy='نسخ', copied='نُسخ', shots='اللقطات', soon_shots='تُنشر لقطات {n} يوم الإطلاق، وأيقونته متاحة الآن.',
             dl_icon='الأيقونة PNG', dl_all='حمّل كل المواد', platforms='المنصات', year='السنة', store='المتجر', soon='قريبًا', short='الوصف القصير', long='الوصف',
             contact_h='للتواصل الإعلامي', contact_p='لطلب مقابلة أو نسخة تجريبية أو مواد إضافية، راسلنا ونرد خلال يومي عمل.', subject='طلب إعلامي'),
  'en': dict(title='Press kit', crumb='Gallery', lede='Everything you need to write about Labina and its works, or to feature them: the logo, icons, full-resolution screenshots, and a ready description of each app. Use them freely in articles, reviews and promotions.',
-            about_h='About Labina', about='Labina is a small Saudi studio making Arabic apps for iPhone, Android and the TV. Its apps run on the user\'s device, with no accounts, ads or tracking. Its works today: Mizan, for managing spending from bank messages; Sana, on the Beautiful Names of Allah; Midmak, for documenting the building of a home; Sakan, a TV screen saver that knows your day; Mihrab, for prayer times on the mosque screen; Hamish, for reading and annotating books; Satr, a handwriting notebook for foldables; and Safoof, a medicine reminder and organiser (Mihrab and Satr coming soon).',
+            about_h='About Labina', about='Labina is a small Saudi studio making Arabic apps for iPhone, Android and the TV. Its apps run on the user\'s device, with no accounts, ads or tracking. Its works today: Mizan, for managing spending from bank messages; Sana, on the Beautiful Names of Allah; Midmak, for documenting the building of a home; Sakan, a TV screen saver that knows your day; Mihrab, for prayer times on the mosque screen; Hamish, for reading and annotating books; Satr, a handwriting notebook for foldables; Safoof, a medicine reminder and organiser; and R.PMO, for managing projects and tasks (Mihrab, Satr and R.PMO coming soon).',
             logo_h='Logo', logo_p='The logo is the word لبنة (Labina, "a brick") built in square Kufic: every cell is a brick, the dots glow in lantern amber, and the vowel marks are slanted bricks still being laid. The mark is the letter lām with the first brick.',
             on_light='On light', on_dark='On dark', icon='Icon', mono='One colour',
             rules=['Use the files as they are; do not set the name in another typeface instead.', 'Leave clear space of at least one brick around the logo.', 'Do not stretch, tilt, recolour or add shadows to the logo.'],
             colors_h='Colours', cn=('Night', 'Gypsum', 'Lantern'),
-            all_logo='Download the full logo set', copy='Copy', copied='Copied', shots='Screenshots', soon_shots='Midmak screenshots will be published on launch day; its icon is available now.',
+            all_logo='Download the full logo set', copy='Copy', copied='Copied', shots='Screenshots', soon_shots='{n} screenshots will be published on launch day; its icon is available now.',
             dl_icon='Icon PNG', dl_all='Download all materials', platforms='Platforms', year='Year', store='Store', soon='Coming soon', short='Short description', long='Description',
             contact_h='Press contact', contact_p='For interviews, a review copy or more materials, email us. We reply within two working days.', subject='Press request'),
 }
@@ -1077,7 +1114,7 @@ def press(lang):
                 thumbs += f'<a class="kit-shot" href="{F}{k}/{f}" download title="{c}">{shot_img(a, sh, c, rel)}</a>'
             gallery = f'<div class="kit-shots{" tv" if a.get("tv") else ""}">{thumbs}</div>'
         else:
-            gallery = f'<p class="kit-soon">{t["soon_shots"]}</p>'
+            gallery = f'<p class="kit-soon">{t["soon_shots"].format(n=name)}</p>'
         store = (f'<a href="{a["store"]}">App Store</a>' if a['store']
                  else f'<a href="{SAKAN_REL}">APK</a>' if a.get('apk') else t['soon'])
         apps_html += f"""

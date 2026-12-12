@@ -721,3 +721,38 @@ PRIV['ar']['safoof'] = [('البيانات المجموعة', 'لا شيء'), ('
 PRIV['en']['safoof'] = [('Data collected', 'None'), ('Account', 'Not needed'), ('Ads & tracking', 'None'), ('Stored', 'On your phone, encrypted')]
 PRIV_NOTE['ar']['safoof'] = 'مجموعة العائلة اختيارية، وتحتاج دخولًا بحساب. وما يُرفع منها إلى الخادم صناديق مشفّرة لا يقرؤها الخادم. وطريقة حذف الحساب في صفحة «حذف الحساب».'
 PRIV_NOTE['en']['safoof'] = 'The family group is optional and needs a sign-in. What it uploads to the server is encrypted boxes the server cannot read. How to delete the account is on the Delete account page.'
+
+
+# ---------- R.PMO: the room (12 Dec 2026). Coming soon to the App Store; no screenshots yet, so the room shows the
+# «under construction» wall. Texts only from the app's facts; its privacy policy is the owner's, kept verbatim in _src/content/rpmo-privacy.md.
+APPS_EN['rpmo'] = dict(no='9', name='R.PMO', tag='Your projects and tasks in one office, on your device.',
+   meta='Coming soon to iPhone, iPad and Mac',
+   about=['A project and task management app for iPhone, iPad and Mac. It brings your projects together on a timeline and a card board, your follow-ups and meetings in one centre, shows each person\'s workload, and gives you an executive summary and ready reports. All of it runs on your device, with no account, no server and no analytics.'],
+   features=['A timeline (Gantt) and a card board for your projects and their tasks.',
+             'A follow-up centre that keeps follow-ups and meetings in one place.',
+             'A people board that shows the workload on each person.',
+             'An executive summary, and PDF and Excel reports.',
+             'Works on your device offline, with no account, no server and no analytics, and locks with Face ID.',
+             'Free, with paid features by monthly or yearly subscription, or a one-time purchase, through Apple.'],
+   caps=[])
+DOCNAMES_EN_SUB['rpmo'] = {'terms': 'License and subscriptions'}
+SUPPORT_AR['rpmo'] = ('وجدت خللًا، أو عندك سؤال أو اقتراح؟ راسلنا، واذكر جهازك (آيفون أو آيباد أو ماك) ونسخة البرنامج وما حدث.', [
+   ('أين تُحفظ مشاريعي؟', 'في ملف على جهازك وحده. لا حساب ولا خادم، ولا مزامنة iCloud في هذه النسخة. والنسخ الاحتياطية تُحفظ على جهازك، وما تصدّره من ملفات يذهب حيث تختار أنت.'),
+   ('هل يعمل دون إنترنت؟', 'نعم. البرنامج يعمل كاملًا على جهازك، ولا يرسل شيئًا إلينا ولا إلى غيرنا.'),
+   ('كيف أقفل البرنامج؟', 'فعّل قفل البرنامج من داخله، فيُفتح ببصمة الوجه (Face ID) بدل رمز الدخول. والتحقق يتولاه نظام Apple، ولا يصل البرنامج إلى بياناتك الحيوية.'),
+   ('كيف ألغي الاشتراك؟', 'من إعدادات الآيفون ← اسمك ← الاشتراكات ← R.PMO ← إلغاء الاشتراك.'),
+   ('كيف أطلب استرجاع مبلغ؟', 'الاسترجاع تديره Apple. اطلبه من <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> بحسابك في Apple.'),
+   ('كيف أحذف بياناتي؟', 'بياناتك كلها على جهازك. احذف المشاريع من داخل البرنامج، أو احذف البرنامج نفسه فتُحذف كلها.')])
+SUPPORT_EN['rpmo'] = ('Found a bug, or have a question or a suggestion? Write to us, and mention your device (iPhone, iPad or Mac), the app\'s version and what happened.', [
+   ('Where are my projects stored?', 'In a file on your device only. No account, no server, and no iCloud sync in this version. Backups are stored on your device, and files you export go wherever you choose.'),
+   ('Does it work offline?', 'Yes. The app works fully on your device, and sends nothing to us or to anyone else.'),
+   ('How do I lock the app?', 'Turn on the app lock inside the app, and it opens with Face ID instead of a passcode. Apple\'s system performs the check; the app never accesses your biometric data.'),
+   ('How do I cancel my subscription?', 'iPhone Settings → your name → Subscriptions → R.PMO → Cancel Subscription.'),
+   ('How do I ask for a refund?', 'Refunds are handled by Apple. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> with your Apple Account.'),
+   ('How do I delete my data?', 'All your data is on your device. Delete your projects inside the app, or delete the app itself to remove all of it.')])
+NATURE_AR['rpmo'] = 'R.PMO أداة لتنظيم مشاريعك ومهامك. ما يعرضه من مواعيد وأحمال وملخصات وتقارير يُبنى على ما تدخله أنت، فراجعه قبل أن تبني عليه قرارًا أو تشاركه. وبياناتك على جهازك وحده، ولا نستطيع استعادتها إن ضاعت، فاحفظ نسخة احتياطية منها.'
+NATURE_EN['rpmo'] = 'R.PMO is a tool for organising your projects and tasks. The dates, workloads, summaries and reports it shows are built from what you enter, so check them before you base a decision on them or share them. Your data is on your device only and we cannot recover it if it is lost, so keep a backup.'
+PRIV['ar']['rpmo'] = [('البيانات المجموعة', 'لا شيء'), ('الحساب', 'لا يلزم'), ('الإعلانات والتتبّع', 'لا يوجد'), ('أين تُحفظ', 'على جهازك')]
+PRIV['en']['rpmo'] = [('Data collected', 'None'), ('Account', 'Not needed'), ('Ads & tracking', 'None'), ('Stored', 'On your device')]
+PRIV_NOTE['ar']['rpmo'] = 'لا خوادم له ولا مزامنة iCloud في هذه النسخة. وقفل Face ID يتولاه نظام Apple، ولا يصل البرنامج إلى بياناتك الحيوية. والشراء كله عبر Apple، ولا نتلقى بيانات بطاقتك.'
+PRIV_NOTE['en']['rpmo'] = 'It has no servers and no iCloud sync in this version. The Face ID lock is performed by Apple\'s system, and the app never accesses your biometric data. Purchases go entirely through Apple, and we never receive your card details.'
