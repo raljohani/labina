@@ -12,6 +12,11 @@
 //   POST /hit/<app>    → {"visits": 43, "room": "<app>"}                     لبنة في جدار قاعة التطبيق
 //   GET  /stats        → {"visits": …, "pages": {…}, "since": "…"}   كل الأرقام
 //
+// الدول والمدن (للمالك وحده): عند أول لبنة يضعها الجهاز في اليوم، في أي جدار من جدران الموقع،
+// يُضاف واحد إلى عدد دولته وعدد مدينته كما يقدّرهما Cloudflare من الطلب (request.cf).
+// تُحفظ الأعداد وحدها في مفتاح KV واحد اسمه `geo`، بلا عنوان ولا بصمة ولا وقت للزيارة.
+// ولا يعيدها أي مسار في هذا العامل: تُقرأ من لوحة Cloudflare فقط (KV ← labina-visits ← geo).
+//
 // حدّ العدّ: كل جهاز يُعدّ مرة واحدة في اليوم لكل عدّاد، ومهما أرسل من طلبات بعدها
 // يبقى الرقم كما هو. يُعرف الجهاز ببصمة SHA-256 من عنوانه مع ملح عشوائي يتجدّد كل يوم
 // (يُحفظ في KV ويُحذف بعد يومين)، فلا يُحفظ العنوان نفسه، ولا يمكن استرجاعه من البصمة.
@@ -50,6 +55,19 @@ async function firstToday(request, env, counter) {
   const left = Math.max(60, Math.floor((Date.parse(day + 'T24:00:00Z') - Date.now()) / 1000));
   await cache.put(mark, new Response('1', { headers: { 'Cache-Control': `max-age=${left}` } }));
   return true;
+}
+
+async function countGeo(request, env) {
+  const cf = request.cf || {};
+  const country = cf.country || 'XX';
+  const city = cf.city || '?';
+  let geo;
+  try { geo = JSON.parse((await env.COUNTER.get('geo')) || 'null'); } catch (e) { geo = null; }
+  if (!geo || typeof geo !== 'object') geo = { since: today(), countries: {}, cities: {} };
+  geo.countries[country] = (geo.countries[country] || 0) + 1;
+  const ck = country + '|' + city;
+  geo.cities[ck] = (geo.cities[ck] || 0) + 1;
+  await env.COUNTER.put('geo', JSON.stringify(geo));
 }
 
 export default {
@@ -96,6 +114,8 @@ export default {
         await env.COUNTER.put(key, String(n));
         if (page && !(await env.COUNTER.get('pages-since'))) await env.COUNTER.put('pages-since', today());
       }
+      // الدولة والمدينة مرة واحدة في اليوم لكل جهاز، مهما زار من جدران
+      if (await firstToday(request, env, 'geo')) await countGeo(request, env);
       return json(page ? { visits: n, room: page } : { visits: n }, headers);
     }
 

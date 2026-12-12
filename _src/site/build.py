@@ -340,15 +340,15 @@ def frame(k, rel, alt=True):
 # ================= visitors' wall =================
 ROOM_VW = {
  'ar': lambda n: dict(kicker=f'جدار قاعة {n}', you='أنت اللبنة رقم', back=f'زار قاعة {n}', back2='زائرًا، ولبنتك في جدارها من قبل.',
-            body='كل من يدخل هذه القاعة يضع لبنة في جدارها. لا نعرف من أنت ولا من أين جئت؛ نحسب اللبنات فقط.', locale='ar-SA', label=f'عدد زوار قاعة {n}'),
+            body='كل من يدخل هذه القاعة يضع لبنة في جدارها. لا نعرف من أنت؛ نحسب اللبنات، ونعدّ دول الزوار ومدنهم أرقامًا لا تُنشر.', locale='ar-SA', label=f'عدد زوار قاعة {n}'),
  'en': lambda n: dict(kicker=f'The {n} room wall', you='You are brick number', back=f'The {n} room has had', back2='visitors, and your brick is already in its wall.',
-            body='Everyone who enters this room lays a brick in its wall. We do not know who you are or where you came from; we only count the bricks.', locale='en-US', label=f'{n} room visitors'),
+            body='Everyone who enters this room lays a brick in its wall. We do not know who you are; we count the bricks, and tally visitors’ countries and cities as numbers we do not publish.', locale='en-US', label=f'{n} room visitors'),
 }
 VW = {
  'ar': dict(kicker='جدار الزوار', you='أنت اللبنة رقم', back='زار المعرض', back2='زائرًا، ولبنتك في الجدار من قبل.',
-            body='كل زائر يضع لبنة في جدار المعرض. لا نعرف من أنت ولا من أين جئت؛ نحسب اللبنات فقط.', locale='ar-SA', label='عدد زوار المعرض'),
+            body='كل زائر يضع لبنة في جدار المعرض. لا نعرف من أنت؛ نحسب اللبنات، ونعدّ دول الزوار ومدنهم أرقامًا لا تُنشر.', locale='ar-SA', label='عدد زوار المعرض'),
  'en': dict(kicker="Visitors' wall", you='You are brick number', back='The gallery has had', back2='visitors, and your brick is already in the wall.',
-            body='Every visitor lays a brick in the gallery wall. We do not know who you are or where you came from; we only count the bricks.', locale='en-US', label='Gallery visitors'),
+            body='Every visitor lays a brick in the gallery wall. We do not know who you are; we count the bricks, and tally visitors’ countries and cities as numbers we do not publish.', locale='en-US', label='Gallery visitors'),
 }
 def visitors_wall(lang, room=None):
     """the visitors' wall: the gallery's (room=None) or one work's room, whose last brick takes the room's lamp"""
