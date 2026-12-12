@@ -1,0 +1,210 @@
+{
+ "platforms": {
+  "iphone": {
+   "ar": [
+    [
+     "g/rpmo/iphone/ar/01-overview.webp",
+     506,
+     1100,
+     "مكتب مشاريعك في جيبك"
+    ],
+    [
+     "g/rpmo/iphone/ar/02-gantt.webp",
+     506,
+     1100,
+     "خطّتك كلها في لمحة"
+    ],
+    [
+     "g/rpmo/iphone/ar/03-kanban.webp",
+     506,
+     1100,
+     "كل مهمة في مكانها"
+    ],
+    [
+     "g/rpmo/iphone/ar/04-hub.webp",
+     506,
+     1100,
+     "لا شيء يسقط سهوًا"
+    ],
+    [
+     "g/rpmo/iphone/ar/05-meeting.webp",
+     506,
+     1100,
+     "من القرار إلى المتابعة"
+    ],
+    [
+     "g/rpmo/iphone/ar/06-workload.webp",
+     506,
+     1100,
+     "اعرف من يحمل العبء"
+    ],
+    [
+     "g/rpmo/iphone/ar/07-reports.webp",
+     506,
+     1100,
+     "تقريرك التنفيذي جاهز"
+    ],
+    [
+     "g/rpmo/iphone/ar/08-privacy.webp",
+     506,
+     1100,
+     "بياناتك على جهازك"
+    ]
+   ],
+   "en": [
+    [
+     "g/rpmo/iphone/ar/01-overview.webp",
+     506,
+     1100,
+     "Your project office in your pocket"
+    ],
+    [
+     "g/rpmo/iphone/ar/02-gantt.webp",
+     506,
+     1100,
+     "Your whole plan at a glance"
+    ],
+    [
+     "g/rpmo/iphone/ar/03-kanban.webp",
+     506,
+     1100,
+     "Every task in its place"
+    ],
+    [
+     "g/rpmo/iphone/ar/04-hub.webp",
+     506,
+     1100,
+     "Nothing slips through"
+    ],
+    [
+     "g/rpmo/iphone/ar/05-meeting.webp",
+     506,
+     1100,
+     "From decision to follow-up"
+    ],
+    [
+     "g/rpmo/iphone/ar/06-workload.webp",
+     506,
+     1100,
+     "See who carries the load"
+    ],
+    [
+     "g/rpmo/iphone/ar/07-reports.webp",
+     506,
+     1100,
+     "Your executive report, ready"
+    ],
+    [
+     "g/rpmo/iphone/ar/08-privacy.webp",
+     506,
+     1100,
+     "Your data stays on your device"
+    ]
+   ],
+   "ar_ui": true
+  },
+  "ipad": {
+   "ar": [
+    [
+     "g/rpmo/ipad/ar/01-overview.webp",
+     750,
+     1000,
+     "مكتب مشاريعك في جيبك"
+    ],
+    [
+     "g/rpmo/ipad/ar/02-gantt.webp",
+     750,
+     1000,
+     "خطّتك كلها في لمحة"
+    ],
+    [
+     "g/rpmo/ipad/ar/03-kanban.webp",
+     750,
+     1000,
+     "كل مهمة في مكانها"
+    ],
+    [
+     "g/rpmo/ipad/ar/04-hub.webp",
+     750,
+     1000,
+     "لا شيء يسقط سهوًا"
+    ],
+    [
+     "g/rpmo/ipad/ar/05-meeting.webp",
+     750,
+     1000,
+     "من القرار إلى المتابعة"
+    ],
+    [
+     "g/rpmo/ipad/ar/06-workload.webp",
+     750,
+     1000,
+     "اعرف من يحمل العبء"
+    ],
+    [
+     "g/rpmo/ipad/ar/07-reports.webp",
+     750,
+     1000,
+     "تقريرك التنفيذي جاهز"
+    ],
+    [
+     "g/rpmo/ipad/ar/08-privacy.webp",
+     750,
+     1000,
+     "بياناتك على جهازك"
+    ]
+   ],
+   "en": [
+    [
+     "g/rpmo/ipad/ar/01-overview.webp",
+     750,
+     1000,
+     "Your project office in your pocket"
+    ],
+    [
+     "g/rpmo/ipad/ar/02-gantt.webp",
+     750,
+     1000,
+     "Your whole plan at a glance"
+    ],
+    [
+     "g/rpmo/ipad/ar/03-kanban.webp",
+     750,
+     1000,
+     "Every task in its place"
+    ],
+    [
+     "g/rpmo/ipad/ar/04-hub.webp",
+     750,
+     1000,
+     "Nothing slips through"
+    ],
+    [
+     "g/rpmo/ipad/ar/05-meeting.webp",
+     750,
+     1000,
+     "From decision to follow-up"
+    ],
+    [
+     "g/rpmo/ipad/ar/06-workload.webp",
+     750,
+     1000,
+     "See who carries the load"
+    ],
+    [
+     "g/rpmo/ipad/ar/07-reports.webp",
+     750,
+     1000,
+     "Your executive report, ready"
+    ],
+    [
+     "g/rpmo/ipad/ar/08-privacy.webp",
+     750,
+     1000,
+     "Your data stays on your device"
+    ]
+   ],
+   "ar_ui": true
+  }
+ }
+}

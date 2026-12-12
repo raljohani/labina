@@ -734,7 +734,7 @@ APPS_EN['rpmo'] = dict(no='9', name='R.PMO', tag='Plan, follow up, meet, deliver
              'An executive summary, and PDF and Excel reports.',
              'Works on your device offline, with no account, no server and no analytics, and locks with Face ID.',
              'Free, with paid features by monthly or yearly subscription, or a one-time purchase, through Apple.'],
-   caps=[])
+   caps=['Overview', 'Timeline', 'Card board', 'Follow-up centre', 'Executive summary'])
 DOCNAMES_EN_SUB['rpmo'] = {'terms': 'License and subscriptions'}
 SUPPORT_AR['rpmo'] = ('وجدت خللًا، أو عندك سؤال أو اقتراح؟ راسلنا، واذكر جهازك (آيفون أو آيباد أو ماك) ونسخة البرنامج وما حدث.', [
    ('أين تُحفظ مشاريعي؟', 'في ملف على جهازك وحده. لا حساب ولا خادم، ولا مزامنة iCloud في هذه النسخة. والنسخ الاحتياطية تُحفظ على جهازك، وما تصدّره من ملفات يذهب حيث تختار أنت.'),

@@ -186,7 +186,9 @@ APPS = {
              'ملخص تنفيذي، وتقارير PDF وExcel.',
              'يعمل على جهازك دون إنترنت، بلا حساب ولا خادم ولا تحليلات، ويُقفل ببصمة الوجه (Face ID).',
              'مجاني، ومزاياه المدفوعة باشتراك شهري أو سنوي، أو بشراء لمرة واحدة، عبر Apple.'],
-   shots=[], phone=True, docs=['support','privacy','terms'], subs=True),
+   shots=[('rpmo-01-overview','النظرة العامة'),('rpmo-02-gantt','المخطط الزمني'),('rpmo-03-kanban','لوحة البطاقات'),
+          ('rpmo-04-hub','مركز المتابعة'),('rpmo-05-summary','الملخص التنفيذي')],
+   phone=True, docs=['support','privacy','terms'], subs=True),
 }
 DOCNAMES ={'support': ('الدعم', 'تواصل معنا وأسئلة شائعة'),
             'privacy': ('سياسة الخصوصية', 'ما يجمعه التطبيق، ولا يجمعه'),
