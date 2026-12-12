@@ -19,7 +19,7 @@ A={'mizan':('ميزان','الصق رسالة البنك، واعرف كم تق�
    'hamish':('هامِش','اقرأ كتبك ومستنداتك، وظلّل وعلّق واستمع وابحث فيها، على جهازك.','#E58A7E','العمل ٦'),
    'satr':('سطر','دفتر حقيقي في جهازك: اطوِه فترى غلافه، وافتحه فتكتب على ورقه.','#8FC1B2','العمل ٧'),
    'safoof':('سفوف','دواؤك في وقته، لك ولمن ترعاه.','#6CC9C2','العمل ٨'),
-   'rpmo':('R.PMO','مشاريعك ومهامك في مكتب واحد، على جهازك.','#7DBDB4','العمل ٩')}
+   'rpmo':('R.PMO','خطّط، تابِع، اجتمِع، أنجِز.','#7DBDB4','العمل ٩')}
 base=f"<style>{css}*{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;background:#0E1110;color:#ECEDEA;font-family:'Noto Naskh Arabic';position:relative;overflow:hidden}}</style>"
 def app_html(k):
     n,t,c,no=A[k]
