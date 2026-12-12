@@ -831,7 +831,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest('.copy');i
 var t=b.getAttribute('data-copy');var done=function(){{b.textContent='نُسخ';b.setAttribute('data-done','');setTimeout(function(){{b.textContent='نسخ';b.removeAttribute('data-done')}},1600)}};
 if(navigator.clipboard){{navigator.clipboard.writeText(t).then(done,function(){{}})}}}});
 </script>'''
-    write('docs/index.html', shell(rel, 'الوثائق | لبنة', 'روابط الدعم وسياسات الخصوصية وشروط الاستخدام لتطبيقات لبنة: ميزان وسنا ومدماك وسَكَن.', body, here='docs/', path='docs/'))
+    write('docs/index.html', shell(rel, 'الوثائق | لبنة', 'روابط الدعم وسياسات الخصوصية وشروط الاستخدام لتطبيقات لبنة: ميزان وسنا ومدماك وسَكَن ومِحراب وهامِش وسطر وسفوف وR.PMO.', body, here='docs/', path='docs/'))
 
 def extras():
     write('favicon.svg', FAVICON)
@@ -879,7 +879,7 @@ def en_home():
     body = f"""<main id="main">
 <section class="gallery dark" aria-labelledby="hall-h"><div class="wrap">
   <h1 id="hall-h">Every app is a piece, and this is its gallery.</h1>
-  <p class="lede">Labina is a small studio making Arabic apps for iPhone, Android and the TV. Five works are on show today, and the wall has room for more.</p>
+  <p class="lede">Labina is a small studio making Arabic apps for iPhone, Android and the TV. Nine works are on show today, and the wall has room for more.</p>
   <div class="hall">{works}
   </div>
   <div class="bricks" aria-label="Move between works">{''.join(f'<button type="button" data-i="{i}" aria-label="Work {e["no"]}: {e["name"]}"></button>' for i, e in enumerate(APPS_EN.values()))}<span class="ghost-brick" aria-hidden="true"></span></div>
@@ -892,7 +892,7 @@ def en_home():
 </div></section>
 <section class="section" aria-labelledby="ways-h"><div class="wrap">
   <h2 id="ways-h">What these works share</h2>
-  <p class="sub">Five different apps, one way of making them.</p>
+  <p class="sub">Nine different apps, one way of making them.</p>
   <ul class="principles">
     <li><b>Your data stays on your device</b><span>What you record is stored and processed on your device. We have no server to receive it.</span></li>
     <li><b>No accounts, no ads</b><span>Open the app and start. We do not sell your attention to anyone.</span></li>
@@ -1055,7 +1055,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest('.copy');i
 var done=function(){{b.textContent='Copied';b.setAttribute('data-done','');setTimeout(function(){{b.textContent='Copy';b.removeAttribute('data-done')}},1600)}};
 if(navigator.clipboard){{navigator.clipboard.writeText(t).then(done,function(){{}})}}}});
 </script>"""
-    write('en/docs/index.html', shell(rel, 'Documents | Labina', 'Support, privacy and terms pages for Labina apps: Mizan, Sana, Midmak and Sakan.', body, here='docs/', path='en/docs/', lang='en'))
+    write('en/docs/index.html', shell(rel, 'Documents | Labina', 'Support, privacy and terms pages for Labina apps: Mizan, Sana, Midmak, Sakan, Mihrab, Hamish, Satr, Safoof and R.PMO.', body, here='docs/', path='en/docs/', lang='en'))
 
 # ================= press kit =================
 PRESS_TXT = {

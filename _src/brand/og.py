@@ -34,7 +34,7 @@ home=base+f'''<div style="position:absolute;inset:0;background:radial-gradient(e
 <div style="position:absolute;right:110px;top:36px;width:330px">{wl}</div>
 <div dir="rtl" style="position:absolute;right:110px;bottom:90px;width:900px">
 <div style="font-family:'Noto Kufi Arabic';font-weight:700;font-size:54px;line-height:1.35;white-space:nowrap">كل تطبيق قطعة، وهذا معرضها.</div>
-<div style="font-size:30px;color:#A3ABA8;margin-top:6px">معرض تطبيقات لبنة: ميزان، سنا، مدماك، سَكَن، مِحراب، هامِش، سطر، سفوف، R.PMO</div></div>
+<div style="font-size:27px;color:#A3ABA8;margin-top:6px;white-space:nowrap">معرض تطبيقات لبنة: ميزان، سنا، مدماك، سَكَن، مِحراب، هامِش، سطر، سفوف، R.PMO</div></div>
 <div style="position:absolute;left:110px;bottom:96px;font-family:-apple-system,Helvetica,Arial;font-size:26px;color:#A3ABA8">labina.app</div>'''
 async def main():
     async with async_playwright() as p:

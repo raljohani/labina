@@ -3,10 +3,10 @@
 
 **تاريخ النفاذ:** ١٢ ديسمبر ٢٠٢٦
 
-RPMO برنامج لإدارة المشاريع والمهام على iPhone وiPad وMac. وقد بُني على مبدأ واحد: **بياناتك لك، وتبقى على جهازك.**
+R.PMO برنامج لإدارة المشاريع والمهام على iPhone وiPad وMac. وقد بُني على مبدأ واحد: **بياناتك لك، وتبقى على جهازك.**
 
 ## ما نجمعه
-**لا شيء.** لا يجمع RPMO أي بيانات شخصية أو غير شخصية، ولا يرسل أي شيء إلينا أو إلى أي طرف آخر.
+**لا شيء.** لا يجمع R.PMO أي بيانات شخصية أو غير شخصية، ولا يرسل أي شيء إلينا أو إلى أي طرف آخر.
 
 ## أين تُحفظ بياناتك
 - المشاريع والمهام والأقسام والمتابعات والإعدادات تُحفظ في ملف على جهازك وحده.
@@ -19,14 +19,14 @@ RPMO برنامج لإدارة المشاريع والمهام على iPhone وi
 
 ## القفل وبصمة الوجه أو الإصبع
 - إن فعّلت قفل البرنامج، يتولى نظام أبل التحقق ببصمة الوجه أو الإصبع.
-- لا يصل RPMO إلى بياناتك الحيوية أبدًا، وإنما يتلقى من النظام نتيجة التحقق فقط: نجح أم لم ينجح.
+- لا يصل R.PMO إلى بياناتك الحيوية أبدًا، وإنما يتلقى من النظام نتيجة التحقق فقط: نجح أم لم ينجح.
 
 ## المشتريات داخل التطبيق
 - إن اشتريت اشتراكًا أو ترقية، فالدفع يتم كله عبر أبل (App Store).
 - لا نتلقى بيانات بطاقتك ولا اسمك ولا بريدك. ويعرف البرنامج حالة اشتراكك من أبل على جهازك فقط.
 
 ## الأطفال
-لا يجمع RPMO بيانات من أي مستخدم، ومنهم الأطفال.
+لا يجمع R.PMO بيانات من أي مستخدم، ومنهم الأطفال.
 
 ## حذف بياناتك
 بياناتك كلها على جهازك. ولحذفها كلها احذف البرنامج، أو احذف المشاريع من داخله.
@@ -44,10 +44,10 @@ RPMO برنامج لإدارة المشاريع والمهام على iPhone وi
 
 **Effective date:** 12 December 2026
 
-RPMO is a project and task management app for iPhone, iPad and Mac. It is built on one principle: **your data is yours, and it stays on your device.**
+R.PMO is a project and task management app for iPhone, iPad and Mac. It is built on one principle: **your data is yours, and it stays on your device.**
 
 ## What we collect
-**Nothing.** RPMO does not collect any personal or non-personal data, and sends nothing to us or to any third party.
+**Nothing.** R.PMO does not collect any personal or non-personal data, and sends nothing to us or to any third party.
 
 ## Where your data is stored
 - Projects, tasks, sections, follow-ups and settings are stored in a file on your device only.
@@ -60,14 +60,14 @@ RPMO is a project and task management app for iPhone, iPad and Mac. It is built 
 
 ## App lock and Face ID / Touch ID
 - If you enable the app lock, Apple's system performs the Face ID or Touch ID check.
-- RPMO never accesses your biometric data; it only receives a pass/fail result from the system.
+- R.PMO never accesses your biometric data; it only receives a pass/fail result from the system.
 
 ## In-app purchases
 - If you buy a subscription or upgrade, payment is handled entirely by Apple (App Store).
 - We do not receive your card details, name or email. The app learns your subscription status from Apple, on your device only.
 
 ## Children
-RPMO collects no data from any user, including children.
+R.PMO collects no data from any user, including children.
 
 ## Deleting your data
 All your data is on your device. To delete all of it, delete the app, or delete your projects inside it.
