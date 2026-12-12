@@ -118,8 +118,8 @@ APPS = {
  'mihrab': dict(
    no='٥', name='مِحراب', latin='Mihrab', year='٢٠٢٦',
    tag='مواقيت الصلاة والإقامة على شاشة المسجد، تُقرأ من آخر الصف.',
-   meta='قريبًا لتلفزيونات أندرويد وفاير تي في وويندوز', play=False,
-   store=None, soon=('قريبًا للتلفاز', 'Coming soon to TV'),
+   meta='لتلفزيونات أندرويد وفاير تي في وويندوز، ويُطلب بالبريد', play=False,
+   store=None, request=True,
    about=['تطبيق تلفاز يعرض مواقيت الصلاة والأذان والإقامة في المساجد والمنازل والجهات. يُقرأ من آخر المسجد في ثانية، ويعمل دون إنترنت بعد إعداده، ويُدار من الجوال.'],
    features=['مواقيت أم القرى، ولكل صلاة قاعدة إقامتها: بعد الأذان بدقائق، أو في وقت ثابت.',
              'حالات اليوم كلها على الشاشة: اقتراب الأذان، والأذان، والعدّ للإقامة، والصلاة، والجمعة بأذانيها وخطبتها.',
@@ -203,6 +203,7 @@ def docsub(k, d, en=False):
 
 def notice(a, en=False):
     """the pill on a work: «soon» before launch"""
+    if a.get('request'): return f' <em class="pill ready">{"Ready" if en else "جاهز"}</em>'
     if not a['store'] and not a.get('apk'): t = 'Soon' if en else 'قريبًا'
     else: return ''
     return f' <em class="pill">{t}</em>'
@@ -217,8 +218,52 @@ def get_btn(k, a, en, line=True):
     cls = 'btn line' if line else 'btn'
     if a.get('apk'): return f'<a class="{cls}" href="{k}/#install">{"Download for TV" if en else "التحميل للتلفاز"}</a>'
     if a['store']: return f'<a class="{cls}" href="{a["store"]}">App Store</a>'
+    if a.get('request'): return f'<a class="{cls}" href="{k}/#request">{"Request by email" if en else "اطلبه بالبريد"}</a>'
     soon = a.get('soon', ('قريبًا على App Store', 'Coming soon'))[1 if en else 0]
     return f'<span class="btn" aria-disabled="true">{soon}</span>'
+
+REQUEST = {
+ 'ar': dict(kicker='إعلان من الشاشة', board='إعلان', head='مِحراب جاهز',
+            line='لمسجدكم أو بيتكم أو جهتكم. اطلبوه بالبريد، ونردّ عليكم بما يلزم لتركيبه.',
+            h='جاهز، ويُطلب بالبريد',
+            intro='هذه الشاشة تعمل بساعة جهازك الآن، كما سيعمل مِحراب على شاشة مسجدكم. ولا متجر له بعد: من أراده كتب إلينا، فكان طلبه أول سطر في مسجد جديد.',
+            ask='اذكروا في رسالتكم:', items=['الجهة: مسجد، أو بيت، أو جهة عمل.', 'المدينة، لتُضبط عليها المواقيت.', 'عدد الشاشات ونوعها: تلفاز أندرويد، أو فاير تي في، أو ويندوز.'],
+            btn='اكتب طلب مِحراب', subj='طلب مِحراب',
+            body='السلام عليكم،\n\nأرغب في مِحراب.\n\nالجهة (مسجد / بيت / جهة عمل): \nالمدينة: \nعدد الشاشات: \nنوع الجهاز (تلفاز أندرويد / فاير تي في / ويندوز): \n',
+            note='يفتح الزر بريدك برسالة جاهزة الحقول، إلى', locale='ar-SA-u-ca-islamic-umalqura-nu-arab', clock='ar-SA-u-nu-arab', label='شاشة مِحراب: الساعة الآن والتاريخ الهجري، وإعلان بأن البرنامج جاهز'),
+ 'en': dict(kicker='An announcement from the screen', board='Announcement', head='Mihrab is ready',
+            line='For your mosque, home or organisation. Request it by email, and we will reply with what you need to set it up.',
+            h='Ready, and requested by email',
+            intro='This screen is running on your device\'s clock right now, the way Mihrab will run on your mosque\'s screen. It has no store yet: whoever wants it writes to us, and their request becomes the first line in a new mosque.',
+            ask='In your message, tell us:', items=['Where it goes: a mosque, a home or an organisation.', 'The city, so the times are set for it.', 'How many screens, and which: Android TV, Fire TV or Windows.'],
+            btn='Write a Mihrab request', subj='Mihrab request',
+            body='Hello,\n\nI would like Mihrab.\n\nFor (mosque / home / organisation): \nCity: \nNumber of screens: \nDevice (Android TV / Fire TV / Windows): \n',
+            note='The button opens your email with the fields ready, to', locale='en-u-ca-islamic-umalqura', clock='en-GB', label='A Mihrab screen: the time now, the Hijri date, and an announcement that the app is ready'),
+}
+
+def request_block(lang, k):
+    """for a work that is ready but has no store: a live mini screen in the work's own voice, and a pre-filled email request"""
+    t = REQUEST[lang]
+    href = f'mailto:{EMAIL}?subject={quote(t["subj"])}&body={quote(t["body"].replace(chr(92) + "n", chr(10)))}'
+    return f'''<section class="request dark" id="request" aria-labelledby="rq-h"><div class="wrap rq-in">
+  <figure class="rq-tv" role="img" aria-label="{t['label']}">
+    <div class="rq-screen" data-locale="{t['locale']}" data-clock="{t['clock']}">
+      <div class="rq-top"><span class="rq-date"></span><span class="rq-time" dir="ltr"></span></div>
+      <div class="rq-arch"><span class="rq-board">{t['board']}</span><b>{t['head']}</b><span class="rq-line">{t['line']}</span></div>
+      <div class="rq-ticker"><span>labina.app/mihrab</span><span dir="ltr">{EMAIL}</span></div>
+    </div>
+  </figure>
+  <div class="rq-text"><p class="kicker">{t['kicker']}</p><h2 id="rq-h">{t['h']}</h2><p>{t['intro']}</p>
+    <p class="rq-ask">{t['ask']}</p><ol class="steps">{''.join(f'<li>{i}</li>' for i in t['items'])}</ol>
+    <p><a class="btn" href="{href}">{t['btn']}</a></p>
+    <p class="rq-note">{t['note']} <a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a></p></div>
+</div></section>
+<script>(function(){{var s=document.querySelector('.rq-screen');if(!s||!window.Intl)return;
+var d=new Intl.DateTimeFormat(s.dataset.locale,{{weekday:'long',day:'numeric',month:'long',year:'numeric'}}),
+c=new Intl.DateTimeFormat(s.dataset.clock,{{hour:'2-digit',minute:'2-digit',hour12:false}}),
+td=s.querySelector('.rq-date'),tt=s.querySelector('.rq-time');
+function tick(){{var n=new Date();try{{td.textContent=d.format(n)}}catch(e){{}}tt.textContent=c.format(n)}}
+tick();setInterval(tick,15000);}})();</script>'''
 
 def install_block(lang):
     t = INSTALL[lang]
@@ -503,6 +548,7 @@ def exhibit(k):
         store = f'<a class="btn" href="{a["apk"]}">حمّل APK للتلفاز</a><a class="btn line" href="#install">طريقة التثبيت</a>'
     else:
         store = (f'<a class="btn" href="{a["store"]}">حمّل من App Store</a>' if a['store']
+                 else '<a class="btn" href="#request">اطلبه بالبريد</a>' if a.get('request')
                  else f'<span class="btn line" aria-disabled="true">{a.get("soon", ("قريبًا على App Store",))[0]}</span>')
     if a.get('play'): store += f'<a class="btn line" href="{a["play"]}">احصل عليه من Google Play</a>'
     elif a.get('play') is None: store += '<span class="btn line" aria-disabled="true">قريبًا على Google Play</span>'
@@ -524,6 +570,7 @@ def exhibit(k):
     {G.render(k, 'ar', rel, plats, a['name']) if plats else soon_block('ar', k)}
   </div>
 </section>
+{request_block('ar', k) if a.get('request') else ''}
 {fold_block(k, 'ar', rel, plats)}
 {film}
 <section class="reading"><div class="wrap narrow">
@@ -934,7 +981,8 @@ def en_exhibit(k):
     if a.get('apk'):
         store = f'<a class="btn" href="{a["apk"]}">Download the APK for TV</a><a class="btn line" href="#install">How to install</a>'
     else:
-        store = (f'<a class="btn" href="{a["store"]}">Download on the App Store</a>' if a['store'] else f'<span class="btn line" aria-disabled="true">{a.get("soon", ("", "Coming soon to the App Store"))[1]}</span>')
+        store = (f'<a class="btn" href="{a["store"]}">Download on the App Store</a>' if a['store']
+                 else '<a class="btn" href="#request">Request by email</a>' if a.get('request') else f'<span class="btn line" aria-disabled="true">{a.get("soon", ("", "Coming soon to the App Store"))[1]}</span>')
     if a.get('play'): store += f'<a class="btn line" href="{a["play"]}">Get it on Google Play</a>'
     elif a.get('play') is None: store += '<span class="btn line" aria-disabled="true">Coming soon to Google Play</span>'
     docs = ''.join(f'<a class="doc" href="{d}/"><b>{DOCNAMES_EN[d][0]}</b><span>{docsub(k, d, True)}</span></a>' for d in a['docs'])
@@ -952,6 +1000,7 @@ def en_exhibit(k):
   </div>
   {show}
 </div></section>
+{request_block('en', k) if a.get('request') else ''}
 {fold_block(k, 'en', rel, plats)}
 {film}
 <section class="reading"><div class="wrap narrow">
@@ -1118,7 +1167,8 @@ def press(lang):
         else:
             gallery = f'<p class="kit-soon">{t["soon_shots"].format(n=name)}</p>'
         store = (f'<a href="{a["store"]}">App Store</a>' if a['store']
-                 else f'<a href="{SAKAN_REL}">APK</a>' if a.get('apk') else t['soon'])
+                 else f'<a href="{SAKAN_REL}">APK</a>' if a.get('apk')
+                 else f'<a href="{rel}{"en/" if en else ""}{k}/#request">{"By email" if en else "بالبريد"}</a>' if a.get('request') else t['soon'])
         apps_html += f"""
 <section class="kit-app" style="--app:var(--{k})" aria-labelledby="k-{k}">
   <div class="kit-app-head"><img src="{rel}assets/{k}-icon.webp" alt="" width="64" height="64">

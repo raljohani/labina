@@ -381,7 +381,7 @@ APPS_EN['sakan'] = dict(no='4', name='Sakan', tag='The home screen for when nobo
              'Prayer times by the Umm al-Qura calendar, calculated on the device itself. No ads, no accounts, no tracking.'],
    caps=['The city panel', 'The day dial', 'The calendar', 'The weather', 'Ramadan', 'The verse of the day'])
 APPS_EN['mihrab'] = dict(no='5', name='Mihrab', tag='Prayer times and iqama on the mosque screen, read from the back row.',
-   meta='Coming soon to Android TV, Fire TV and Windows',
+   meta='For Android TV, Fire TV and Windows; request it by email',
    about=['A TV app that shows the prayer times, the adhan and the iqama in mosques, homes and organisations. It reads from the back of the mosque in a second, works offline once set up, and is managed from a phone.'],
    features=['Umm al-Qura prayer times, and an iqama rule for each prayer: minutes after the adhan, or a fixed time.',
              'Every moment of the day on screen: the adhan approaching, the adhan, the countdown to the iqama, the prayer, and Friday with both adhans and the sermon.',
