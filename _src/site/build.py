@@ -265,6 +265,51 @@ td=s.querySelector('.rq-date'),tt=s.querySelector('.rq-time');
 function tick(){{var n=new Date();try{{td.textContent=d.format(n)}}catch(e){{}}tt.textContent=c.format(n)}}
 tick();setInterval(tick,15000);}})();</script>'''
 
+TICKET = {
+ 'ar': dict(kicker='تذكرة المعرض', h='الدخول مجاني، لكل القاعات.',
+            sub='لا رسوم لتنزيل أي عمل من أعمال لبنة. ستة منها مجانية بكاملها، وثلاثة مجانية أيضًا، وفيها لمن شاء جناح خاص بمزايا إضافية.',
+            stamp='تذكرة دخول', house='معرض لبنة', price='مجانًا', cur='٠ ريال', valid='صالحة لكل القاعات التسع، ولا تنتهي.',
+            g1='مجانية بالكامل', g1s='كل ما فيها لك، بلا اشتراك.',
+            g2='مجانية، ولها جناح خاص', g2s='الأساس مجاني. والمزايا الإضافية باشتراك أو شراء داخل التطبيق، لمن شاء.',
+            label='تذكرة دخول المعرض: صفر ريال', free='الدخول مجاني', wing='وفيه جناح خاص باشتراك'),
+ 'en': dict(kicker='Gallery ticket', h='Entry is free, to every room.',
+            sub='No Labina work costs anything to download. Six are free in full, and three are free too, with a private wing of extra features for whoever wants it.',
+            stamp='Admission', house='Labina gallery', price='Free', cur='0 SAR', valid='Valid for all nine rooms, and it never expires.',
+            g1='Free in full', g1s='Everything in it is yours, no subscription.',
+            g2='Free, with a private wing', g2s='The core is free. Extra features come by subscription or in-app purchase, if you want them.',
+            label='Gallery admission ticket: zero riyals', free='Free entry', wing='with a private wing by subscription'),
+}
+
+def ticket_block(lang, rel):
+    """the gallery ticket: every work is free; those with subs=True also have a paid 'private wing'"""
+    t = TICKET[lang]; en = lang == 'en'
+    def chip(k):
+        n = APPS_EN[k]['name'] if en else APPS[k]['name']
+        return f'<a class="tk-chip" href="{rel}{"en/" if en else ""}{k}/" style="--app:var(--{k})"><img src="{rel}assets/{k}-icon.webp" alt="" width="28" height="28">{n}</a>'
+    free = ''.join(chip(k) for k, a in APPS.items() if not a.get('subs'))
+    wing = ''.join(chip(k) for k, a in APPS.items() if a.get('subs'))
+    return f'''<section class="section ticket-sec" id="ticket" aria-labelledby="tk-h"><div class="wrap">
+  <p class="tk-kicker">{t['kicker']}</p><h2 id="tk-h">{t['h']}</h2><p class="sub">{t['sub']}</p>
+  <div class="ticket">
+    <div class="tk-main" role="img" aria-label="{t['label']}">
+      <span class="tk-stamp">{t['stamp']}</span><span class="tk-house">{t['house']}</span>
+      <p class="tk-price"><b>{t['price']}</b><span>{t['cur']}</span></p>
+      <p class="tk-valid">{t['valid']}</p>
+    </div>
+    <div class="tk-stub">
+      <div class="tk-group"><h3>{t['g1']}</h3><p>{t['g1s']}</p><div class="tk-chips">{free}</div></div>
+      <div class="tk-group wing"><h3>{t['g2']}</h3><p>{t['g2s']}</p><div class="tk-chips">{wing}</div></div>
+    </div>
+  </div>
+</div></section>
+'''
+
+def entry_fee(lang, k, rel):
+    """the room's small ticket under its label"""
+    t = TICKET[lang]; a = APPS[k]
+    txt = t['free'] + (f'<span>، {t["wing"]}</span>' if lang == 'ar' and a.get('subs') else f'<span>, {t["wing"]}</span>' if a.get('subs') else '')
+    return f'<a class="entry-fee" href="{rel}{"en/" if lang == "en" else ""}#ticket">{txt}</a>'
+
 def install_block(lang):
     t = INSTALL[lang]
     return (f'<h2 class="h2" id="install" style="margin-top:44px">{t["h"]}</h2><p>{t["intro"]}</p>'
@@ -470,6 +515,7 @@ def home():
   </div>
 </section>
 
+{ticket_block('ar', '')}
 <section class="section" aria-labelledby="cat-h"><div class="wrap">
   <h2 id="cat-h">دليل المعرض</h2>
   <p class="sub">لكل عمل قاعته: لقطاته، وقصته، ووثائقه.</p>
@@ -564,7 +610,7 @@ def exhibit(k):
     <div class="exhibit-head">
       {frame(k, rel)}
       <div class="label"><div class="no">العمل {a["no"]}، {a["year"]}</div><h1 id="ex-h">{a["name"]}</h1>
-        <p class="tag">{a["tag"]}</p><p class="meta">{a["meta"]}</p>
+        <p class="tag">{a["tag"]}</p><p class="meta">{a["meta"]}</p>{entry_fee('ar', k, rel)}
         <div class="actions">{store}</div></div>
     </div>
     {G.render(k, 'ar', rel, plats, a['name']) if plats else soon_block('ar', k)}
@@ -933,6 +979,7 @@ def en_home():
   </div>
   <div class="bricks" aria-label="Move between works">{''.join(f'<button type="button" data-i="{i}" aria-label="Work {e["no"]}: {e["name"]}"></button>' for i, e in enumerate(APPS_EN.values()))}<span class="ghost-brick" aria-hidden="true"></span></div>
 </div></section>
+{ticket_block('en', rel)}
 <section class="section" aria-labelledby="cat-h"><div class="wrap">
   <h2 id="cat-h">Gallery guide</h2>
   <p class="sub">Each work has its own room: its screens, its story and its documents.</p>
@@ -996,7 +1043,7 @@ def en_exhibit(k):
   <p class="crumbs"><a href="../">Gallery</a> / {e['name']} room</p>
   <div class="exhibit-head">{en_frame(k, rel)}
     <div class="label"><div class="no">Work {e['no']}, 2026</div><h1 id="ex-h">{e['name']}</h1>
-      <p class="tag">{e['tag']}</p><p class="meta">{e['meta']}</p><div class="actions">{store}</div></div>
+      <p class="tag">{e['tag']}</p><p class="meta">{e['meta']}</p>{entry_fee('en', k, '../../')}<div class="actions">{store}</div></div>
   </div>
   {show}
 </div></section>
