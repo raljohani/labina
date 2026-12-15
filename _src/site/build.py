@@ -177,8 +177,8 @@ APPS = {
  'rpmo': dict(
    no='٩', name='R.PMO', latin='R.PMO', year='٢٠٢٦',
    tag='خطّط، تابِع، اجتمِع، أنجِز.',
-   meta='تطبيق لآيفون وآيباد وماك', play=False,
-   store='https://apps.apple.com/app/id6768778318',
+   meta='تطبيق لآيفون وآيباد وماك، ولويندوز بطلب بالبريد', play=False,
+   store='https://apps.apple.com/app/id6768778318', win_mail=True,
    about=['برنامج لإدارة المشاريع والمهام على آيفون وآيباد وماك. يجمع مشاريعك في مخطط زمني ولوحة بطاقات، ومتابعاتك واجتماعاتك في مركز واحد، ويريك حِمل كل شخص، ويُخرج لك ملخصًا تنفيذيًا وتقارير جاهزة. ويعمل كله على جهازك، بلا حساب ولا خادم ولا تحليلات.'],
    features=['مخطط زمني (Gantt) ولوحة بطاقات لمشاريعك ومهامها.',
              'مركز متابعة يجمع المتابعات والاجتماعات في مكان واحد.',
@@ -596,6 +596,7 @@ def exhibit(k):
         store = (f'<a class="btn" href="{a["store"]}">حمّل من App Store</a>' if a['store']
                  else '<a class="btn" href="#request">اطلبه بالبريد</a>' if a.get('request')
                  else f'<span class="btn line" aria-disabled="true">{a.get("soon", ("قريبًا على App Store",))[0]}</span>')
+    if a.get('win_mail'): store += f'<a class="btn line" href="{mailto("طلب نسخة ويندوز من " + a["name"])}">اطلب نسخة ويندوز</a>'
     if a.get('play'): store += f'<a class="btn line" href="{a["play"]}">احصل عليه من Google Play</a>'
     elif a.get('play') is None: store += '<span class="btn line" aria-disabled="true">قريبًا على Google Play</span>'
     docs = ''.join(f'<a class="doc" href="{d}/"><b>{DOCNAMES[d][0]}</b><span>{docsub(k, d)}</span></a>' for d in a['docs'])
@@ -1030,6 +1031,7 @@ def en_exhibit(k):
     else:
         store = (f'<a class="btn" href="{a["store"]}">Download on the App Store</a>' if a['store']
                  else '<a class="btn" href="#request">Request by email</a>' if a.get('request') else f'<span class="btn line" aria-disabled="true">{a.get("soon", ("", "Coming soon to the App Store"))[1]}</span>')
+    if a.get('win_mail'): store += f'<a class="btn line" href="{mailto("Windows version request: " + e["name"])}">Request the Windows version</a>'
     if a.get('play'): store += f'<a class="btn line" href="{a["play"]}">Get it on Google Play</a>'
     elif a.get('play') is None: store += '<span class="btn line" aria-disabled="true">Coming soon to Google Play</span>'
     docs = ''.join(f'<a class="doc" href="{d}/"><b>{DOCNAMES_EN[d][0]}</b><span>{docsub(k, d, True)}</span></a>' for d in a['docs'])
