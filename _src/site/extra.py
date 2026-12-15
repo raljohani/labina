@@ -726,7 +726,7 @@ PRIV_NOTE['en']['safoof'] = 'The family group is optional and needs a sign-in. W
 # ---------- R.PMO: the room (12 Dec 2026). Coming soon to the App Store; no screenshots yet, so the room shows the
 # «under construction» wall. Texts only from the app's facts; its privacy policy is the owner's, kept verbatim in _src/content/rpmo-privacy.md.
 APPS_EN['rpmo'] = dict(no='9', name='R.PMO', tag='Plan, follow up, meet, deliver.',
-   meta='Coming soon to iPhone, iPad and Mac',
+   meta='For iPhone, iPad and Mac',
    about=['A project and task management app for iPhone, iPad and Mac. It brings your projects together on a timeline and a card board, your follow-ups and meetings in one centre, shows each person\'s workload, and gives you an executive summary and ready reports. All of it runs on your device, with no account, no server and no analytics.'],
    features=['A timeline (Gantt) and a card board for your projects and their tasks.',
              'A follow-up centre that keeps follow-ups and meetings in one place.',

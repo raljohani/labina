@@ -177,8 +177,8 @@ APPS = {
  'rpmo': dict(
    no='٩', name='R.PMO', latin='R.PMO', year='٢٠٢٦',
    tag='خطّط، تابِع، اجتمِع، أنجِز.',
-   meta='قريبًا لآيفون وآيباد وماك', play=False,
-   store=None,
+   meta='تطبيق لآيفون وآيباد وماك', play=False,
+   store='https://apps.apple.com/app/id6768778318',
    about=['برنامج لإدارة المشاريع والمهام على آيفون وآيباد وماك. يجمع مشاريعك في مخطط زمني ولوحة بطاقات، ومتابعاتك واجتماعاتك في مركز واحد، ويريك حِمل كل شخص، ويُخرج لك ملخصًا تنفيذيًا وتقارير جاهزة. ويعمل كله على جهازك، بلا حساب ولا خادم ولا تحليلات.'],
    features=['مخطط زمني (Gantt) ولوحة بطاقات لمشاريعك ومهامها.',
              'مركز متابعة يجمع المتابعات والاجتماعات في مكان واحد.',
@@ -353,7 +353,7 @@ T = {
  'en': dict(nav=('Gallery','Documents','Contact'), skip='Skip to content', brand='Labina', navlabel='Site',
             foot='© 2026 Labina. Made with care, brick by brick.', quick='Quick links', by='by', press='Press kit', switch='العربية', switch_lang='ar'),
 }
-STORE_ID = {'mizan': '6808957329', 'sana': '6812705355', 'midmak': '6820624449', 'hamish': '6839603975', 'safoof': '6840886751'}
+STORE_ID = {'mizan': '6808957329', 'sana': '6812705355', 'midmak': '6820624449', 'hamish': '6839603975', 'safoof': '6840886751', 'rpmo': '6768778318'}
 
 def shell(rel, title, desc, body, here=None, app=None, dark_top=False, path='', lang='ar'):
     """rel: prefix back to the site root. path: this page's path from the root (en pages start with en/)."""
