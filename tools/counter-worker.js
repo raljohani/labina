@@ -11,6 +11,7 @@
 //   GET  /room/<app>   → {"visits": 42, "room": "<app>"}                     قراءة عدد زوار قاعة تطبيق: mizan | sana | midmak | sakan | mihrab
 //   POST /hit/<app>    → {"visits": 43, "room": "<app>"}                     لبنة في جدار قاعة التطبيق
 //   GET  /stats        → {"visits": …, "pages": {…}, "since": "…"}   كل الأرقام
+//   POST /click/<app>/<kind> → 204                                 ضغطة زر تنزيل أو طلب: appstore | play | apk | email | windows
 //
 // الدول والمدن (للمالك وحده): عند أول لبنة يضعها الجهاز في اليوم، في أي جدار من جدران الموقع،
 // يُضاف واحد إلى عدد دولته وعدد مدينته كما يقدّرهما Cloudflare من الطلب (request.cf).
@@ -18,6 +19,9 @@
 // ومعها `rooms`: كم جهازًا من كل دولة زار كل قاعة («SA|sakan»)، و«SA|home» للصفحة الرئيسية.
 // و`days`: لكل يوم عدد الأجهزة وزيارات الرئيسية وكل قاعة ({"2026-12-18":{"devices":n,"home":n,"rooms":{"sakan":n}}}).
 // و`real`: مجموع الزوار الحقيقيين منذ بدء استبعاد الزواحف ({"devices":n,"home":n,"rooms":{…}}).
+// و`sources`: من أين جاء الزائر، لكل جدار عُدّ فيه («x.com|midmak»، «direct|home»، «labina|sakan» إن جاء من صفحة أخرى في الموقع).
+// و`campaigns`: الحملات بالرابط ?c=… أو ?utm_campaign=… («x-ads|midmak»).
+// و`clicks`: ضغطات أزرار التنزيل والطلب («midmak|appstore»)، كل جهاز مرة في اليوم لكل زر، ومعها `days[d].clicks`.
 // ولا يعيدها أي مسار في هذا العامل: تُقرأ من لوحة Cloudflare فقط (KV ← labina-visits ← geo).
 //
 // حدّ العدّ: كل جهاز يُعدّ مرة واحدة في اليوم لكل عدّاد، ومهما أرسل من طلبات بعدها
@@ -30,6 +34,7 @@
 // ويُضاف واحد إلى `bots` في مفتاح `geo` مرة في اليوم لكل جهاز آلي، ليعرف المالك كم استُبعد.
 
 const ALLOWED = ['https://labina.app', 'https://www.labina.app'];
+const KINDS = ['appstore', 'play', 'apk', 'email', 'windows'];
 const PAGES = ['mizan', 'sana', 'midmak', 'sakan', 'mihrab', 'hamish', 'satr', 'safoof', 'rpmo'];
 
 const json = (body, headers, status = 200) => new Response(JSON.stringify(body), { status, headers });
@@ -91,8 +96,32 @@ function tally(rec, device, room) {
   else if (room) { rec.rooms = rec.rooms || {}; rec.rooms[room] = (rec.rooms[room] || 0) + 1; }
 }
 
+// اسم الموقع الذي جاء منه الزائر، مختصرًا ومجمّعًا (لا يُحفظ الرابط الكامل)
+function sourceOf(host) {
+  host = String(host || '').toLowerCase().replace(/^www\./, '');
+  if (!host) return 'direct';
+  if (!/^[a-z0-9.-]{1,80}$/.test(host)) return 'other';
+  if (host === 'labina.app') return 'labina';
+  if (host === 't.co' || host === 'x.com' || host.endsWith('twitter.com')) return 'x.com';
+  if (/(^|\.)google\./.test(host) || host === 'com.google.android.googlequicksearchbox') return 'google';
+  if (/(^|\.)bing\.com$/.test(host)) return 'bing';
+  if (/(^|\.)duckduckgo\.com$/.test(host)) return 'duckduckgo';
+  if (/(^|\.)facebook\.com$/.test(host) || host === 'fb.me') return 'facebook';
+  if (/(^|\.)instagram\.com$/.test(host)) return 'instagram';
+  if (/(^|\.)linkedin\.com$/.test(host) || host === 'lnkd.in') return 'linkedin';
+  if (/(^|\.)whatsapp\.(com|net)$/.test(host) || host === 'wa.me') return 'whatsapp';
+  if (/(^|\.)(telegram\.org|t\.me)$/.test(host)) return 'telegram';
+  if (/(^|\.)apple\.com$/.test(host)) return 'apple';
+  if (/(^|\.)github\.com$/.test(host)) return 'github';
+  if (/(^|\.)snapchat\.com$/.test(host)) return 'snapchat';
+  if (/(^|\.)tiktok\.com$/.test(host)) return 'tiktok';
+  if (/(^|\.)youtube\.com$/.test(host) || host === 'youtu.be') return 'youtube';
+  return host.split('.').slice(-2).join('.');
+}
+const campaignOf = (c) => String(c || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+
 // device: أول لبنة للجهاز اليوم في أي جدار (تُعدّ الدولة والمدينة)، room: قاعة عُدّ فيها الآن أو home أو null
-async function countGeo(request, env, device, room) {
+async function countGeo(request, env, device, room, src) {
   if (!device && !room) return;
   const cf = request.cf || {};
   const country = cf.country || 'XX';
@@ -113,6 +142,13 @@ async function countGeo(request, env, device, room) {
   tally(geo.days[d], device, room);
   geo.real = geo.real || {};
   tally(geo.real, device, room);
+  if (room && src) {
+    geo.sources = geo.sources || {};
+    const sk = sourceOf(src.r) + '|' + room;
+    geo.sources[sk] = (geo.sources[sk] || 0) + 1;
+    const c = campaignOf(src.c);
+    if (c) { geo.campaigns = geo.campaigns || {}; const ck2 = c + '|' + room; geo.campaigns[ck2] = (geo.campaigns[ck2] || 0) + 1; }
+  }
   await env.COUNTER.put('geo', JSON.stringify(geo));
 }
 
@@ -153,6 +189,25 @@ export default {
       return json({ visits: await num(env, 'visits'), pages, since: (await env.COUNTER.get('pages-since')) || null }, headers);
     }
 
+    if (request.method === 'POST' && path.startsWith('/click/')) {
+      const [app, kind] = path.slice(7).split('/');
+      if (!PAGES.includes(app) || !KINDS.includes(kind)) return json({ error: 'unknown' }, headers, 404);
+      if (!ALLOWED.includes(origin) || isBot(request)) return new Response(null, { status: 204, headers });
+      if (await firstToday(request, env, 'click:' + app + ':' + kind)) {
+        const geo = await loadGeo(env);
+        const k = app + '|' + kind;
+        geo.clicks = geo.clicks || {};
+        geo.clicks[k] = (geo.clicks[k] || 0) + 1;
+        const d = today();
+        geo.days = geo.days || {};
+        geo.days[d] = geo.days[d] || {};
+        geo.days[d].clicks = geo.days[d].clicks || {};
+        geo.days[d].clicks[k] = (geo.days[d].clicks[k] || 0) + 1;
+        await env.COUNTER.put('geo', JSON.stringify(geo));
+      }
+      return new Response(null, { status: 204, headers });
+    }
+
     if (request.method === 'POST' && (path === '/hit' || path.startsWith('/hit/'))) {
       const page = path === '/hit' ? null : path.slice(5);
       if (page !== null && !PAGES.includes(page)) return json({ error: 'unknown page' }, headers, 404);
@@ -166,6 +221,9 @@ export default {
         if (await firstToday(request, env, 'bot')) await countBot(env);
         return json(page ? { visits: n, room: page } : { visits: n }, headers);
       }
+      let src = null;
+      try { const t = await request.text(); if (t && t.length < 600) src = JSON.parse(t); } catch (e) { src = null; }
+      if (!src || typeof src !== 'object') src = {};
       let counted = false;
       if (await firstToday(request, env, key)) {
         n += 1; counted = true;
@@ -174,7 +232,7 @@ export default {
       }
       // الدولة والمدينة مرة واحدة في اليوم لكل جهاز، مهما زار من جدران؛ والقاعة كلما عُدّت
       const device = await firstToday(request, env, 'geo');
-      await countGeo(request, env, device, counted ? (page || 'home') : null);
+      await countGeo(request, env, device, counted ? (page || 'home') : null, src);
       return json(page ? { visits: n, room: page } : { visits: n }, headers);
     }
 

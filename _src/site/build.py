@@ -343,6 +343,22 @@ def film_link(k, lang, rel):
 
 def read(p): return open(os.path.join(SRC, p), encoding='utf-8').read()
 def mailto(subject): return f'mailto:{EMAIL}?subject={quote(subject)}'
+
+def dl_map():
+    """every download/request link on the site, by its exact href → [work, kind], for the click tally"""
+    m = {}
+    for k, a in APPS.items():
+        if a.get('store'): m[a['store']] = [k, 'appstore']
+        if a.get('play'): m[a['play']] = [k, 'play']
+        if a.get('apk'): m[a['apk']] = [k, 'apk']
+        if a.get('win_mail'):
+            m[mailto('طلب نسخة ويندوز من ' + a['name'])] = [k, 'windows']
+            m[mailto('Windows version request: ' + APPS_EN[k]['name'])] = [k, 'windows']
+        if a.get('request'):
+            for lang in ('ar', 'en'):
+                t = REQUEST[lang]
+                m[f'mailto:{EMAIL}?subject={quote(t["subj"])}&body={quote(t["body"].replace(chr(92) + "n", chr(10)))}'] = [k, 'email']
+    return m
 def write(path, html):
     full = os.path.join(OUT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w', encoding='utf-8').write(html)
@@ -410,6 +426,18 @@ def shell(rel, title, desc, body, here=None, app=None, dark_top=False, path='', 
   <span>{t['foot']}</span>
   <nav aria-label="{t['quick']}"><a href="{base}docs/">{t['nav'][1]}</a><a href="{base}press/">{t['press']}</a><a href="{mailto(mail_subject)}" class="latin">{EMAIL}</a></nav>
 </div></footer>
+<script>
+(function(){{
+var M={json.dumps(dl_map(), ensure_ascii=False)};
+document.addEventListener('click',function(e){{
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.fetch)return;
+  var h=a.getAttribute('href'),m=M[h];
+  if(!m){{var x=/^(?:https:\/\/labina\.app\/|(?:\.\.\/)*)?([a-z]+)\/apk\/$/.exec(h);if(x)m=[x[1],'apk']}}
+  if(!m)return;
+  try{{fetch('{COUNTER}/click/'+m[0]+'/'+m[1],{{method:'POST',keepalive:true,cache:'no-store'}})}}catch(err){{}}
+}},true);
+}})();
+</script>
 </body>
 </html>
 """
@@ -465,7 +493,8 @@ var L={{you:{json.dumps(v['you'])},back:{json.dumps(v['back'])},back2:{json.dump
 var room='{room or ''}',key='{key}',today=new Date().toISOString().slice(0,10),mine=null;
 try{{mine=JSON.parse(localStorage.getItem(key)||'null')}}catch(e){{}}
 var fresh=!(mine&&mine.d===today);
-fetch('{COUNTER}/'+(fresh?'{hit}':'{get}'),{{method:fresh?'POST':'GET',cache:'no-store'}}).then(function(r){{if(!r.ok)throw 0;return r.json()}}).then(function(j){{
+var src={{}};try{{var u=new URL(location.href),c=u.searchParams.get('c')||u.searchParams.get('utm_campaign')||u.searchParams.get('utm_source');if(c)sessionStorage.setItem('labina-c',c);src.c=c||sessionStorage.getItem('labina-c')||'';src.r=document.referrer?new URL(document.referrer).hostname:''}}catch(e){{}}
+fetch('{COUNTER}/'+(fresh?'{hit}':'{get}'),fresh?{{method:'POST',cache:'no-store',body:JSON.stringify(src)}}:{{cache:'no-store'}}).then(function(r){{if(!r.ok)throw 0;return r.json()}}).then(function(j){{
   var n=j&&j.visits;if(typeof n!=='number'||n<1||(room&&j.room!==room))return;
   if(fresh){{mine={{d:today,n:n}};try{{localStorage.setItem(key,JSON.stringify(mine))}}catch(e){{}}}}
   var fmt=new Intl.NumberFormat(sec.getAttribute('data-locale'),{{useGrouping:false}});
