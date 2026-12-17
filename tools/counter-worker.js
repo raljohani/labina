@@ -16,6 +16,8 @@
 // يُضاف واحد إلى عدد دولته وعدد مدينته كما يقدّرهما Cloudflare من الطلب (request.cf).
 // تُحفظ الأعداد وحدها في مفتاح KV واحد اسمه `geo`، بلا عنوان ولا بصمة ولا وقت للزيارة.
 // ومعها `rooms`: كم جهازًا من كل دولة زار كل قاعة («SA|sakan»)، و«SA|home» للصفحة الرئيسية.
+// و`days`: لكل يوم عدد الأجهزة وزيارات الرئيسية وكل قاعة ({"2026-12-18":{"devices":n,"home":n,"rooms":{"sakan":n}}}).
+// و`real`: مجموع الزوار الحقيقيين منذ بدء استبعاد الزواحف ({"devices":n,"home":n,"rooms":{…}}).
 // ولا يعيدها أي مسار في هذا العامل: تُقرأ من لوحة Cloudflare فقط (KV ← labina-visits ← geo).
 //
 // حدّ العدّ: كل جهاز يُعدّ مرة واحدة في اليوم لكل عدّاد، ومهما أرسل من طلبات بعدها
@@ -62,7 +64,7 @@ async function firstToday(request, env, counter) {
   return true;
 }
 
-const BOT_UA = /bot|crawl|spider|slurp|scrap|fetch|preview|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|python|curl|wget|httpclient|okhttp|axios|go-http|java\/|node|phantom|selenium|puppeteer|playwright|facebookexternalhit|embedly|whatsapp|telegram|discord|slack|skype|validator|checker|scan/i;
+const BOT_UA = /bot|crawl|spider|slurp|scrap|fetch|preview|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|python|curl|wget|httpclient|okhttp|axios|go-http|java\/|node|phantom|selenium|puppeteer|playwright|facebookexternalhit|embedly|validator|checker|scan/i;
 // شبكات مراكز بيانات وسحابة (ليست شبكات منازل ولا جوال)
 const DC_ASN = new Set([15169, 396982, 19527, 8075, 8068, 16509, 14618, 14061, 24940, 213230, 16276, 63949, 20473, 45102, 37963, 132203, 45090, 31898, 55990, 136907, 135377, 212238, 9009, 60781, 51167, 40021, 36352, 46606, 22612, 26496, 398101, 398324, 7941, 202425, 210644, 174, 62567, 54113, 30633, 4785, 21859, 197540, 200019]);
 
@@ -82,6 +84,13 @@ async function loadGeo(env) {
   return { v: 2, since: today(), countries: {}, cities: {}, rooms: {}, bots: 0 };
 }
 
+// يضيف زيارة إلى سجلّ (يوم أو مجموع): device للجهاز، وroom للرئيسية أو القاعة
+function tally(rec, device, room) {
+  if (device) rec.devices = (rec.devices || 0) + 1;
+  if (room === 'home') rec.home = (rec.home || 0) + 1;
+  else if (room) { rec.rooms = rec.rooms || {}; rec.rooms[room] = (rec.rooms[room] || 0) + 1; }
+}
+
 // device: أول لبنة للجهاز اليوم في أي جدار (تُعدّ الدولة والمدينة)، room: قاعة عُدّ فيها الآن أو home أو null
 async function countGeo(request, env, device, room) {
   if (!device && !room) return;
@@ -98,6 +107,12 @@ async function countGeo(request, env, device, room) {
     const rk = country + '|' + room;
     geo.rooms[rk] = (geo.rooms[rk] || 0) + 1;
   }
+  geo.days = geo.days || {};
+  const d = today();
+  geo.days[d] = geo.days[d] || {};
+  tally(geo.days[d], device, room);
+  geo.real = geo.real || {};
+  tally(geo.real, device, room);
   await env.COUNTER.put('geo', JSON.stringify(geo));
 }
 
