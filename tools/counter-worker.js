@@ -15,12 +15,17 @@
 // الدول والمدن (للمالك وحده): عند أول لبنة يضعها الجهاز في اليوم، في أي جدار من جدران الموقع،
 // يُضاف واحد إلى عدد دولته وعدد مدينته كما يقدّرهما Cloudflare من الطلب (request.cf).
 // تُحفظ الأعداد وحدها في مفتاح KV واحد اسمه `geo`، بلا عنوان ولا بصمة ولا وقت للزيارة.
+// ومعها `rooms`: كم جهازًا من كل دولة زار كل قاعة («SA|sakan»)، و«SA|home» للصفحة الرئيسية.
 // ولا يعيدها أي مسار في هذا العامل: تُقرأ من لوحة Cloudflare فقط (KV ← labina-visits ← geo).
 //
 // حدّ العدّ: كل جهاز يُعدّ مرة واحدة في اليوم لكل عدّاد، ومهما أرسل من طلبات بعدها
 // يبقى الرقم كما هو. يُعرف الجهاز ببصمة SHA-256 من عنوانه مع ملح عشوائي يتجدّد كل يوم
 // (يُحفظ في KV ويُحذف بعد يومين)، فلا يُحفظ العنوان نفسه، ولا يمكن استرجاعه من البصمة.
 // وتُحفظ البصمة في الذاكرة المؤقتة لـ Cloudflare (Cache API) حتى نهاية اليوم فقط، لا في KV.
+//
+// الزواحف والبرامج الآلية لا تُعدّ في أي عدّاد: يُعرف الطلب الآلي من وصف متصفحه (User-Agent)،
+// أو من أنه آتٍ من شبكة مراكز بيانات معروفة (رقم ASN) لا من شبكة اتصالات منزلية أو جوال.
+// ويُضاف واحد إلى `bots` في مفتاح `geo` مرة في اليوم لكل جهاز آلي، ليعرف المالك كم استُبعد.
 
 const ALLOWED = ['https://labina.app', 'https://www.labina.app'];
 const PAGES = ['mizan', 'sana', 'midmak', 'sakan', 'mihrab', 'hamish', 'satr', 'safoof', 'rpmo'];
@@ -57,16 +62,48 @@ async function firstToday(request, env, counter) {
   return true;
 }
 
-async function countGeo(request, env) {
+const BOT_UA = /bot|crawl|spider|slurp|scrap|fetch|preview|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|python|curl|wget|httpclient|okhttp|axios|go-http|java\/|node|phantom|selenium|puppeteer|playwright|facebookexternalhit|embedly|whatsapp|telegram|discord|slack|skype|validator|checker|scan/i;
+// شبكات مراكز بيانات وسحابة (ليست شبكات منازل ولا جوال)
+const DC_ASN = new Set([15169, 396982, 19527, 8075, 8068, 16509, 14618, 14061, 24940, 213230, 16276, 63949, 20473, 45102, 37963, 132203, 45090, 31898, 55990, 136907, 135377, 212238, 9009, 60781, 51167, 40021, 36352, 46606, 22612, 26496, 398101, 398324, 7941, 202425, 210644, 174, 62567, 54113, 30633, 4785, 21859, 197540, 200019]);
+
+function isBot(request) {
+  const ua = request.headers.get('User-Agent') || '';
+  if (!ua || ua.length < 20 || BOT_UA.test(ua)) return true;
+  const asn = (request.cf || {}).asn;
+  return typeof asn === 'number' && DC_ASN.has(asn);
+}
+
+async function loadGeo(env) {
+  let geo;
+  try { geo = JSON.parse((await env.COUNTER.get('geo')) || 'null'); } catch (e) { geo = null; }
+  if (geo && geo.v === 2) return geo;
+  // الأعداد القديمة (قبل استبعاد الزواحف) تُحفظ كما هي في geo-v1، ويبدأ العدّ من جديد
+  if (geo) await env.COUNTER.put('geo-v1', JSON.stringify(geo));
+  return { v: 2, since: today(), countries: {}, cities: {}, rooms: {}, bots: 0 };
+}
+
+// device: أول لبنة للجهاز اليوم في أي جدار (تُعدّ الدولة والمدينة)، room: قاعة عُدّ فيها الآن أو home أو null
+async function countGeo(request, env, device, room) {
+  if (!device && !room) return;
   const cf = request.cf || {};
   const country = cf.country || 'XX';
   const city = cf.city || '?';
-  let geo;
-  try { geo = JSON.parse((await env.COUNTER.get('geo')) || 'null'); } catch (e) { geo = null; }
-  if (!geo || typeof geo !== 'object') geo = { since: today(), countries: {}, cities: {} };
-  geo.countries[country] = (geo.countries[country] || 0) + 1;
-  const ck = country + '|' + city;
-  geo.cities[ck] = (geo.cities[ck] || 0) + 1;
+  const geo = await loadGeo(env);
+  if (device) {
+    geo.countries[country] = (geo.countries[country] || 0) + 1;
+    const ck = country + '|' + city;
+    geo.cities[ck] = (geo.cities[ck] || 0) + 1;
+  }
+  if (room) {
+    const rk = country + '|' + room;
+    geo.rooms[rk] = (geo.rooms[rk] || 0) + 1;
+  }
+  await env.COUNTER.put('geo', JSON.stringify(geo));
+}
+
+async function countBot(env) {
+  const geo = await loadGeo(env);
+  geo.bots = (geo.bots || 0) + 1;
   await env.COUNTER.put('geo', JSON.stringify(geo));
 }
 
@@ -109,13 +146,20 @@ export default {
       if (!ALLOWED.includes(origin)) return json({ visits: await num(env, key) }, headers, 403);
 
       let n = await num(env, key);
+      // الزواحف لا تُعدّ: يُعاد الرقم كما هو، ويُعدّ الجهاز الآلي مرة في اليوم في geo.bots
+      if (isBot(request)) {
+        if (await firstToday(request, env, 'bot')) await countBot(env);
+        return json(page ? { visits: n, room: page } : { visits: n }, headers);
+      }
+      let counted = false;
       if (await firstToday(request, env, key)) {
-        n += 1;
+        n += 1; counted = true;
         await env.COUNTER.put(key, String(n));
         if (page && !(await env.COUNTER.get('pages-since'))) await env.COUNTER.put('pages-since', today());
       }
-      // الدولة والمدينة مرة واحدة في اليوم لكل جهاز، مهما زار من جدران
-      if (await firstToday(request, env, 'geo')) await countGeo(request, env);
+      // الدولة والمدينة مرة واحدة في اليوم لكل جهاز، مهما زار من جدران؛ والقاعة كلما عُدّت
+      const device = await firstToday(request, env, 'geo');
+      await countGeo(request, env, device, counted ? (page || 'home') : null);
       return json(page ? { visits: n, room: page } : { visits: n }, headers);
     }
 
